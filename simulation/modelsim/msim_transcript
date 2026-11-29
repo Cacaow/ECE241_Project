@@ -12,168 +12,280 @@
 # 
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:19:59 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v 
 # -- Compiling module vga_pll
 # 
 # Top level modules:
 # 	vga_pll
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:19:59 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:19:59 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v 
 # -- Compiling module vga_controller
 # 
 # Top level modules:
 # 	vga_controller
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:19:59 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:19:59 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v 
 # -- Compiling module vga_address_translator
 # 
 # Top level modules:
 # 	vga_address_translator
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:19:59 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:19:59 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v 
 # -- Compiling module vga_adapter
 # 
 # Top level modules:
 # 	vga_adapter
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:19:59 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:19:59 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v 
 # -- Compiling module main
 # 
 # Top level modules:
 # 	main
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:20:00 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v 
 # -- Compiling module ps2
 # 
 # Top level modules:
 # 	ps2
-# End time: 09:58:25 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:25 on Nov 18,2026
+# Start time: 22:20:00 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v 
 # -- Compiling module hex
 # 
 # Top level modules:
 # 	hex
-# End time: 09:58:26 on Nov 18,2026, Elapsed time: 0:00:01
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:28 on Nov 18,2026
+# Start time: 22:20:00 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v 
 # -- Compiling module deb
 # 
 # Top level modules:
 # 	deb
-# End time: 09:58:28 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:28 on Nov 18,2026
+# Start time: 22:20:00 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v 
 # -- Compiling module draw_sprite
 # 
 # Top level modules:
 # 	draw_sprite
-# End time: 09:58:28 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:28 on Nov 18,2026
+# Start time: 22:20:00 on Nov 24,2026
 # vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v 
 # -- Compiling module key_detect
 # 
 # Top level modules:
 # 	key_detect
-# End time: 09:58:28 on Nov 18,2026, Elapsed time: 0:00:00
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# 
-vlog -reportprogress 300 -work work {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v}
+# vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:58:37 on Nov 18,2026
-# vlog -reportprogress 300 -work work C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v 
-# -- Compiling module tb_sprite_movement
-# -- Compiling module vga_adapter
+# Start time: 22:20:00 on Nov 24,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v 
+# -- Compiling module jump_calc
 # 
 # Top level modules:
-# 	tb_sprite_movement
-# 	vga_adapter
-# End time: 09:58:37 on Nov 18,2026, Elapsed time: 0:00:00
+# 	jump_calc
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-vsim work.tb_sprite_movement
-# vsim work.tb_sprite_movement 
-# Start time: 09:58:50 on Nov 18,2026
-# Loading work.tb_sprite_movement
+# vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:20:00 on Nov 24,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project" C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v 
+# -- Compiling module GameOver
+# 
+# Top level modules:
+# 	GameOver
+# End time: 22:20:00 on Nov 24,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+vlog -reportprogress 300 -work work {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:20:16 on Nov 24,2026
+# vlog -reportprogress 300 -work work C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v 
+# -- Compiling module tb_main
+# -- Compiling module altsyncram
+# -- Compiling module altpll
+# 
+# Top level modules:
+# 	tb_main
+# 	altsyncram
+# 	altpll
+# End time: 22:20:16 on Nov 24,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.tb_main
+# vsim work.tb_main 
+# Start time: 22:20:21 on Nov 24,2026
+# Loading work.tb_main
 # Loading work.main
 # Loading work.ps2
 # Loading work.hex
 # Loading work.deb
 # Loading work.vga_adapter
+# Loading work.vga_address_translator
+# Loading work.altsyncram
+# Loading work.vga_pll
+# Loading work.altpll
+# Loading work.vga_controller
 # Loading work.key_detect
+# Loading work.jump_calc
 # Loading work.draw_sprite
+# Loading work.GameOver
+# ** Error (suppressible): (vsim-3584) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v(71): Module parameter 'SLIDE_DELAY_COUNT' not found for override.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_main File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v
+# ** Error (suppressible): (vsim-3584) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v(71): Module parameter 'TICK_COUNT' not found for override.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_main File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v
+# ** Error (suppressible): (vsim-3584) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v(71): Module parameter 'WAIT_1S_COUNT' not found for override.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_main File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v
+# Error loading design
+# End time: 22:20:21 on Nov 24,2026, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+vlog -reportprogress 300 -work work {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:20:26 on Nov 24,2026
+# vlog -reportprogress 300 -work work C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v 
+# -- Compiling module main_tb
+# 
+# Top level modules:
+# 	main_tb
+# End time: 22:20:26 on Nov 24,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.main_tb
+# vsim work.main_tb 
+# Start time: 22:20:30 on Nov 24,2026
+# Loading work.main_tb
+# Loading work.main
+# Loading work.ps2
+# Loading work.hex
+# Loading work.deb
+# Loading work.vga_adapter
+# Loading work.vga_address_translator
+# Loading work.altsyncram
+# Loading work.vga_pll
+# Loading work.altpll
+# Loading work.vga_controller
+# Loading work.key_detect
+# Loading work.jump_calc
+# Loading work.draw_sprite
+# Loading work.GameOver
+# ** Warning: (vsim-3017) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Too few port connections. Expected 20, found 5.
+#    Time: 0 ps  Iteration: 0  Instance: /main_tb/dut File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX0'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX1'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX2'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX3'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX4'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'HEX5'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'LEDR'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_R'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_G'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_B'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_HS'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_VS'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_BLANK_N'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_SYNC_N'.
+# ** Warning: (vsim-3722) C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(9): [TFMPC] - Missing connection for port 'VGA_CLK'.
 add wave -position insertpoint  \
-{sim:/tb_sprite_movement/KEY[0]}
+{sim:/main_tb/KEY[0]}
 add wave -position insertpoint  \
-sim:/tb_sprite_movement/S_IDLE
+sim:/main_tb/w
 add wave -position insertpoint  \
-sim:/tb_sprite_movement/LEDR
+sim:/main_tb/s
+add wave -position insertpoint  \
+sim:/main_tb/dut/S_PAUSE
+add wave -position insertpoint  \
+sim:/main_tb/dut/S_SLIDE
+add wave -position insertpoint  \
+sim:/main_tb/dut/space_down
+add wave -position insertpoint  \
+sim:/main_tb/dut/space_press
+add wave -position insertpoint  \
+sim:/main_tb/dut/space_release
+add wave -position insertpoint  \
+sim:/main_tb/dut/w_down
+add wave -position insertpoint  \
+sim:/main_tb/dut/w_press
+add wave -position insertpoint  \
+sim:/main_tb/dut/w_release
+add wave -position insertpoint  \
+sim:/main_tb/dut/s_down
+add wave -position insertpoint  \
+sim:/main_tb/dut/s_press
+add wave -position insertpoint  \
+sim:/main_tb/dut/s_release
+add wave -position insertpoint  \
+sim:/main_tb/dut/landed
+add wave -position insertpoint  \
+sim:/main_tb/dut/sliding
+add wave -position insertpoint  \
+sim:/main_tb/dut/at_home
+add wave -position insertpoint  \
+sim:/main_tb/dut/angle
 run 500ns
+wave zoom full
+# {0 ps} {525 ns}
 run 500ns
-# PASS: initial black sprite at (78,56)
 wave zoom full
 # {0 ps} {1050 ns}
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/SPRITE_PIXELS
+run 500ns
 run 1000ns
 wave zoom full
-# {0 ps} {2100 ns}
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/dut/VGA/x
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/dut/VGA/y
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/dut/keys/space_down
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/dut/keys/space_pressed
-add wave -position insertpoint  \
-sim:/tb_sprite_movement/dut/keys/space_released
-restart -f
-run 1000ns
-# PASS: initial black sprite at (78,56)
+# {0 ps} {2625 ns}
 run 10000ns
-# PASS: held Space -> erase, move +5, redraw at x=83
-# PASS: short tap -> erase, move +1, redraw at x=84
-# PASS: long hold -> capped +40, redraw at x=124
-# PASS: stationary during idle
-# ALL TESTS PASSED: 224 sprite pixel writes verified
-# ** Note: $finish    : C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v(227)
-#    Time: 6721 ns  Iteration: 0  Instance: /tb_sprite_movement
-# 1
-# Break in Module tb_sprite_movement at C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v line 227
 wave zoom full
-# {0 ps} {7057050 ps}
-# End time: 11:04:13 on Nov 18,2026, Elapsed time: 1:05:23
-# Errors: 0, Warnings: 0
+# {0 ps} {13125 ns}
+run 10000ns
+run 1s
+# Invalid time value: 1s
+run 100000ns
+wave zoom full
+# {0 ps} {128625 ns}
+run 100000ns
+run 100000ns
+run 100000ns
+# Case 1: angle=111 distance=20 endpoint=(71,37)
+run 1000000000ns
+# Case 2: angle=69 distance=20 endpoint=(85,37)
+# Case 3: angle=34 distance=45 endpoint=(115,31)
+# PASS: all jump and slide checks passed
+# ** Note: $finish    : C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v(130)
+#    Time: 956020 ns  Iteration: 1  Instance: /main_tb
+# 1
+# Break in Module main_tb at C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v line 130
+wave zoom full
+# {0 ps} {1003821 ns}
+# WARNING: No extended dataflow license exists
+# End time: 22:39:41 on Nov 24,2026, Elapsed time: 0:19:11
+# Errors: 1, Warnings: 17

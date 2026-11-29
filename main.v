@@ -1,7 +1,13 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-module main (
+module main #(
+	//timing constants: the defaults are the real hardware values (50 MHz clock).
+	//A testbench can shorten them with  main #(.TICK_COUNT(...), ...)  so a simulation doesn't take minutes.
+	parameter [25:0] TICK_COUNT        = 26'd4999999,	//one game tick = 100 ms
+	parameter [25:0] WAIT_1S_COUNT     = 26'd49999999,	//wait after a landing = 1 s
+	parameter [25:0] SLIDE_DELAY_COUNT = 26'd499999		//pause between slide steps = 10 ms
+)(
 	input wire CLOCK_50,            // On Board 50 MHz
 
 	input wire PS2_CLK,             // PS/2 keyboard clock
@@ -38,7 +44,7 @@ module main (
 
 	//GAME CLOCK
 	reg [25:0] slow_count;
-	wire tick = (slow_count == 26'd4999999); //every 100ms (adjust to 60fps later)
+	wire tick = (slow_count == TICK_COUNT); //every 100ms (adjust to 60fps later)
 
     always @(posedge CLOCK_50) begin
         if (!resetn || tick)
@@ -156,7 +162,7 @@ module main (
 	reg              pending_shift;				//set when the sprite landed on a NEW platform
 	reg        [7:0] shift_left;				//how far everything must slide left to re-centre the sprite
 
-	//main FSM states (4 bits now: S_PAUSE and S_SLIDE are the 9th and 10th states)
+	//main FSM states (4 bits)
 	localparam S_DRAW			= 4'd0,	//draw platforms (idx 0..3) and the sprite (idx 4), one rectangle at a time
 				  S_DRAW_WAIT	= 4'd1,
 				  S_IDLE			= 4'd2,	//wait for a jump
@@ -166,7 +172,8 @@ module main (
 				  S_GAMEOVER	= 4'd6,	//GameOver module owns the screen until reset
 				  S_SHIFT		= 4'd7,	//after landing on a new platform: delete the one it left, start the slide-back
 				  S_PAUSE		= 4'd8,	//wait 1 s after a jump, then a short pause between slide steps
-				  S_SLIDE		= 4'd9;	//platform erased: move the sprite AND its platform 1 pixel, then redraw
+				  S_SLIDE		= 4'd9,	//platform erased: move the sprite AND its platform 1 pixel, then redraw
+				  S_ARROW		= 4'd10;	//draw or erase the aim arrow, one pixel at a time
 	reg[3:0] state;
 
 	//score (two BCD digits, shown on HEX5/HEX4 by GameOver)
@@ -176,8 +183,8 @@ module main (
 
 
 	//screen rolling: after a jump lands wait 1 second, then slide back to the starting position
-	localparam [25:0] WAIT_1S     = 26'd49999999;	//1 second at 50 MHz
-	localparam [25:0] SLIDE_DELAY = 26'd499999;		//10 ms between slide steps (the sprite moves 1 pixel per step)
+	localparam [25:0] WAIT_1S     = WAIT_1S_COUNT;		//1 second at 50 MHz
+	localparam [25:0] SLIDE_DELAY = SLIDE_DELAY_COUNT;	//10 ms between slide steps (the sprite moves 1 pixel per step)
 	reg [25:0] wait_count;
 	reg landed;		//a jump just landed
 	reg sliding;	//sliding back to the starting position
@@ -243,7 +250,7 @@ module main (
 
 		end else if (space_down) begin
 			if (tick && (hold_count < MAX_DIST)) begin
-				hold_count <= hold_count + 1'b1;
+				hold_count <= hold_count + 2;
 			end
 		end
 		else if (space_release) begin
@@ -258,7 +265,44 @@ module main (
 
 
 	//=====================================================================
-	//  landing check: where would the sprite's centre be after the jump?
+	//  AIM ARROW
+	//=====================================================================
+	localparam [8:0] ARROW_COLOR  = 9'b111_011_011;
+	localparam [3:0] ARROW_LAST   = 4'd7;		//pixel 0..5 = shaft, 6 and 7 = head
+
+	reg        arrow_on;			
+	reg        arrow_erasing;		
+	reg  [9:0] arrow_angle;			
+	reg  [3:0] arrow_idx;		
+	reg  [1:0] arrow_phase;
+	reg  [3:0] arrow_after;			
+	reg        jump_pend;			
+
+	//angle and distance from the sprite centre
+	wire [9:0] head_hi  = (arrow_angle + 10'd12 > MAX_ANGLE) ? MAX_ANGLE : arrow_angle + 10'd12;
+	wire [9:0] head_lo  = (arrow_angle < 10'd12) ? 10'd0 : arrow_angle - 10'd12;
+	wire [9:0] pt_angle = (arrow_idx == 4'd6) ? head_hi : (arrow_idx == 4'd7) ? head_lo : arrow_angle;
+	wire [9:0] pt_dist  = (arrow_idx < 4'd6) ? (10'd7 + arrow_idx) : 10'd10;
+
+	wire [9:0] a_dx, a_dy;
+	wire       a_side;
+
+	jump_calc arrow_calc(
+		.clk		(CLOCK_50),
+		.angle	(pt_angle),
+		.dist 	(pt_dist),
+		.dx_mag	(a_dx),
+		.dx_side	(a_side),
+		.dy_mag	(a_dy)
+	);
+
+	//screen position of the pixel: sprite centre (x + 2, y + 4) + (dx, -dy)   (dx is negative when a_side = 1)
+	wire [9:0] arr_x = a_side ? ({2'b00, sprite_x} + 10'd2 - a_dx) : ({2'b00, sprite_x} + 10'd2 + a_dx);
+	wire [9:0] arr_y = {3'b000, sprite_y} + 10'd4 - a_dy;
+
+
+	//=====================================================================
+	//  landing check
 	//=====================================================================
 	wire [9:0] new_x = jump_side ? ({2'b00, sprite_x} - jump_dx) : ({2'b00, sprite_x} + jump_dx);	//left edge after the jump
 	wire signed [9:0] nc = $signed(new_x) + SPRITE_HALF;		//centre column (signed to compare with plat_x)
@@ -287,11 +331,11 @@ module main (
 		 hit[3] ? 2'd3 :
 		 hit[2] ? 2'd2 :
 		 hit[1] ? 2'd1 : 2'd0;
-	//a successful jump to a DIFFERENT platform scores a point (not while sliding back: jump_dx is stale then)
+	//a successful jump to a DIFFERENT platform scores a point (not while sliding back)
 	wire score_inc = (state == S_ERASE_WAIT) && done && !sliding && any_hit && (hit_idx != cur_idx);
 
 
-	//white-clear counters (these are also the pixel being written during S_CLEAR)
+	//white-clear counters
 	reg [7:0] clr_x;
 	reg [6:0] clr_y;
 	wire clr_done = (clr_x == 8'd159) && (clr_y == 7'd119);
@@ -356,7 +400,7 @@ module main (
 		.hex_ones   (HEX4)
 	);
 
-	//VGA write-port mux: GameOver > clear > rectangle drawer
+	//VGA write-port mux
 	assign scr_x  = go_active ? go_x     : clr_active ? clr_x : spr_x;
 	assign scr_y  = go_active ? go_y     : clr_active ? clr_y : spr_y;
 	assign colour = go_active ? go_color : clr_active ? WHITE : spr_color;
@@ -385,6 +429,13 @@ module main (
 			landed        <= 1'b0;
 			sliding       <= 1'b0;
 			wait_count    <= 26'd0;
+			arrow_on      <= 1'b0;
+			arrow_erasing <= 1'b0;
+			arrow_angle   <= 10'd90;
+			arrow_idx     <= 4'd0;
+			arrow_phase   <= 2'd0;
+			arrow_after   <= S_IDLE;
+			jump_pend     <= 1'b0;
 			//platform 0 = the one the sprite starts on (68..91, centred under the sprite: its centre column is 80),
 			//platform 1 = the first target (106..129)
 			plat_x[0] <= 68;   plat_w[0] <= 24;
@@ -394,6 +445,7 @@ module main (
 			state         <= S_CLEAR;
 		end else begin
 			draw_start <= 1'b0;
+			if (move_req && state == S_ARROW) jump_pend <= 1'b1;	//don't lose a jump released while the arrow is being drawn
 			case(state)
 				S_CLEAR:
 					if (clr_done) begin
@@ -456,7 +508,55 @@ module main (
 				end
 
 				S_IDLE:
-					if (move_req) state <= S_ERASE;
+					if (move_req || jump_pend) begin
+						jump_pend <= 1'b0;
+						if (arrow_on) begin				//the jump starts: hide the arrow first
+							arrow_erasing <= 1'b1;
+							arrow_idx     <= 4'd0;
+							arrow_phase   <= 2'd0;
+							arrow_after   <= S_ERASE;
+							state         <= S_ARROW;
+						end else
+							state <= S_ERASE;
+					end else if (arrow_on && arrow_angle != angle) begin
+						arrow_erasing <= 1'b1;				//the angle changed: erase the old arrow
+						arrow_idx     <= 4'd0;
+						arrow_phase   <= 2'd0;
+						arrow_after   <= S_IDLE;
+						state         <= S_ARROW;
+					end else if (!arrow_on) begin
+						arrow_angle   <= angle;				//draw the arrow for the current angle
+						arrow_erasing <= 1'b0;
+						arrow_idx     <= 4'd0;
+						arrow_phase   <= 2'd0;
+						arrow_after   <= S_IDLE;
+						state         <= S_ARROW;
+					end
+
+				//draw or erase the arrow, one pixel at a time
+				S_ARROW: begin
+					case (arrow_phase)
+						2'd0: arrow_phase <= 2'd1;			//jump_calc's output is registered: wait one clock
+						2'd1: begin					//load the drawer with a 1x1 rectangle
+							d_x     <= arr_x;
+							d_y     <= arr_y[6:0];
+							d_w     <= 8'd1;
+							d_h     <= 8'd1;
+							d_color <= arrow_erasing ? WHITE : ARROW_COLOR;
+							draw_start  <= 1'b1;
+							arrow_phase <= 2'd2;
+						end
+						default: if (done) begin
+							if (arrow_idx == ARROW_LAST) begin
+								arrow_on <= !arrow_erasing;
+								state    <= arrow_after;
+							end else begin
+								arrow_idx   <= arrow_idx + 1'b1;
+								arrow_phase <= 2'd0;
+							end
+						end
+					endcase
+				end
 
 				//erase the sprite at its old position (white)
 				S_ERASE: begin
@@ -518,8 +618,7 @@ module main (
 					state <= S_DRAW;
 				end
 
-				//screen shift, part 1: the sprite landed on a new platform, so delete the one it left
-				//(white rectangle over it, width 0 = empty slot). Then the slide-back starts.
+				//screen shift, part 1: the sprite landed on a new platform, so delete the one it left, Then the slide-back starts.
 				//Next step (not done yet): add the next platform to the empty slot.
 				S_SHIFT: begin
 					d_x <= plat_x[prev_idx];
