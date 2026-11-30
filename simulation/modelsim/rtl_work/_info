@@ -8,52 +8,117 @@ z2
 !i10f 100
 cModel Technology
 Z0 dC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim
+valtpll
+Z1 !s110 1795576816
+!i10b 1
+!s100 L;UL`F0SRGh3>R:4J9IkH2
+In@UeN^<zifXAh1dX2ogoT2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1795576455
+Z4 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v
+Z5 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v
+L0 534
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1795576816.000000
+Z8 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v|
+Z9 !s90 -reportprogress|300|-work|work|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_main.v|
+!i113 1
+Z10 o-work work
+Z11 tCvgOpt 0
+valtsyncram
+R1
+!i10b 1
+!s100 A=>zV1C:^;mO_ZK56<O1;0
+I<`Oih]O]kb`eUTh<om@V^0
+R2
+R0
+R3
+R4
+R5
+L0 493
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
 vdeb
-Z1 !s110 1795013908
+Z12 !s110 1795576800
 !i10b 1
 !s100 iSH_JaYgK0;2EQji<jRN93
 Ifi6Dd^8P^1A64lS?c3B7g1
-Z2 VDg1SIo80bB@j0V0VzS_@n1
+R2
 R0
 w1794413331
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v
 L0 1
-Z3 OV;L;10.5b;63
+R6
 r1
 !s85 0
 31
-Z4 !s108 1795013908.000000
+Z13 !s108 1795576800.000000
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v|
 !i113 1
-Z5 o-vlog01compat -work work
-Z6 !s92 -vlog01compat -work work {+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project}
-Z7 tCvgOpt 0
+Z14 o-vlog01compat -work work
+Z15 !s92 -vlog01compat -work work {+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project}
+R11
 vdraw_sprite
-R1
+R12
 !i10b 1
-!s100 OQNG7l@;T[mSg]Fmmni[<1
-I=?z3::k[FU_n<F@TlAT@]3
+!s100 3W>9]SJWTGQniXEf19AD`2
+I:ATBZK>FO0EdgYV>ZU[6N3
 R2
 R0
-w1794772393
+Z16 w1795495983
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v
 L0 1
-R3
+R6
 r1
 !s85 0
 31
-R4
+R13
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v|
 !i113 1
-R5
+R14
+R15
+R11
+vGameOver
+R12
+!i10b 1
+!s100 <fJULbL?gR_]SLBV3`IMn1
+IU13@o:NWF0BW9U35L54=R3
+R2
+R0
+R16
+8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v
+FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v
+L0 1
 R6
-R7
+r1
+!s85 0
+31
+R13
+!s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v|
+!i113 1
+R14
+R15
+R11
+n@game@over
 vhex
-!s110 1795013906
+R12
 !i10b 1
 !s100 3lVEWIJfZL?WRV1NPX@l83
 IE>DBb[h;]=3C]j6R4Q^HF0
@@ -63,19 +128,41 @@ w1794694603
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v
 L0 1
-R3
+R6
 r1
 !s85 0
 31
-Z8 !s108 1795013905.000000
+R13
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/hex.v|
 !i113 1
-R5
+R14
+R15
+R11
+vjump_calc
+R12
+!i10b 1
+!s100 0JP6LGY?Z0C4U?H=Uj69f0
+IQMF?:<DlBA:`57?_G?f0E3
+R2
+R0
+w1795495485
+8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v
+FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v
+L0 1
 R6
-R7
+r1
+!s85 0
+31
+R13
+!s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v|
+!i113 1
+R14
+R15
+R11
 vkey_detect
-R1
+R12
 !i10b 1
 !s100 R@6ZzQHR44=0^JDd;KLU11
 IRfaBIBFhMBagmC^e9@<7]3
@@ -85,41 +172,62 @@ w1794803882
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v
 L0 1
-R3
+R6
 r1
 !s85 0
 31
-R4
+R13
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v|
 !i113 1
-R5
-R6
-R7
+R14
+R15
+R11
 vmain
-Z9 !s110 1795013905
+R12
 !i10b 1
-!s100 7UTWmDQ32zQl6@<aoGo_f3
-IZhQHn0Mkm6Q6Z2A2An6]a0
+!s100 =Yn`zfBRRH3Z1T^]mmfY?1
+IdaWYe?8`zMF4RUhJohbMJ0
 R2
 R0
-w1794872287
+w1795545651
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v
 L0 4
-R3
+R6
 r1
 !s85 0
 31
-R8
+Z17 !s108 1795576799.000000
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v|
 !i113 1
-R5
+R14
+R15
+R11
+vmain_tb
+!s110 1795576826
+!i10b 1
+!s100 SJ68_8STOI^KAe6KzzZAe0
+IzS]Qno[<:5@82CL@;hZ9[0
+R2
+R0
+w1795576757
+8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v
+FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v
+L0 2
 R6
-R7
+r1
+!s85 0
+31
+!s108 1795576826.000000
+!s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v|
+!s90 -reportprogress|300|-work|work|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/main_tb.v|
+!i113 1
+R10
+R11
 vps2
-R9
+R12
 !i10b 1
 !s100 ?`k0XDXb2P_h?H@PWcQVV2
 IoCcMZ4dCcaKGKjm5BUkIL1
@@ -129,122 +237,123 @@ w1794413071
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v
 L0 1
-R3
+R6
 r1
 !s85 0
 31
-R8
+R13
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v|
 !i113 1
-R5
-R6
-R7
-vtb_sprite_movement
-Z10 !s110 1795013917
-!i10b 1
-!s100 S?H0Ch=HPM14;E;GB:FH43
-Iol^mJ4id8YklihYlTY`EC0
-R2
-R0
-Z11 w1795013834
-Z12 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v
-Z13 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v
-L0 21
-R3
-r1
-!s85 0
-31
-Z14 !s108 1795013917.000000
-Z15 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v|
-Z16 !s90 -reportprogress|300|-work|work|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/simulation/modelsim/tb_sprite_movement.v|
-!i113 1
-Z17 o-work work
-R7
-vvga_adapter
-R10
-!i10b 1
-!s100 8KKIeV5N<9CoNzHIBlHEH3
-IIk8g;RoWUd3ae4N^`KKl11
-R2
-R0
-R11
-R12
-R13
-L0 239
-R3
-r1
-!s85 0
-31
 R14
 R15
-R16
-!i113 1
-R17
+R11
+vtb_main
+R1
+!i10b 1
+!s100 5lZK0;2KF1lMjCA[ZBLFT1
+IXMOfz]B?3ZT?Gh7@=X;UE3
+R2
+R0
+R3
+R4
+R5
+L0 45
+R6
+r1
+!s85 0
+31
 R7
-vvga_address_translator
+R8
 R9
+!i113 1
+R10
+R11
+vvga_adapter
+Z18 !s110 1795576799
+!i10b 1
+!s100 nj`H]MOgimkS<MHekHgzb3
+I@iWRU6jj[ZJbSgm^9`VAX2
+R2
+R0
+w1794693507
+8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v
+FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v
+L0 42
+R6
+r1
+!s85 0
+31
+R17
+!s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v|
+!i113 1
+R14
+R15
+R11
+vvga_address_translator
+R18
 !i10b 1
 !s100 eL4K3WV9@Bg4BLgM`B_J=2
 I2iNXTB8dH754O7HCS_f:T3
 R2
 R0
-Z18 w1794511001
+Z19 w1794511001
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v
 L0 4
-R3
+R6
 r1
 !s85 0
 31
-R8
+R17
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_address_translator.v|
 !i113 1
-R5
-R6
-R7
+R14
+R15
+R11
 vvga_controller
-R9
+R18
 !i10b 1
 !s100 TD6AHTnXafJJDVOoGA2N80
 IUWeNJlPljBmEG1Ln[K=DY0
 R2
 R0
-R18
+R19
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v
 L0 8
-R3
+R6
 r1
 !s85 0
 31
-R8
+R17
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_controller.v|
 !i113 1
-R5
-R6
-R7
+R14
+R15
+R11
 vvga_pll
-R9
+R18
 !i10b 1
 !s100 1=G_AzlW3gHk182lm=jZM0
 Ig65H2>LX_XLe3P3F0cWc`2
 R2
 R0
-R18
+R19
 8C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v
 FC:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v
 L0 36
-R3
+R6
 r1
 !s85 0
 31
-R8
+R17
 !s107 C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/University/Year 2/ECE241/fake_fpga/ECE241_Project|C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_pll.v|
 !i113 1
-R5
-R6
-R7
+R14
+R15
+R11

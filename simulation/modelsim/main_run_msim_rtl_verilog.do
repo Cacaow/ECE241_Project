@@ -15,4 +15,6 @@ vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE
 vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/deb.v}
 vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v}
 vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v}
+vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/jump_calc.v}
+vlog -vlog01compat -work work +incdir+C:/University/Year\ 2/ECE241/fake_fpga/ECE241_Project {C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/GameOver.v}
 
