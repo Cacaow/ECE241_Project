@@ -1,8 +1,8 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-// Draws a filled, slanted platform and its filled projection to the bottom
-// of the 160 x 120 screen. The platform below can occlude the projection.
+// Draws a filled, slanted platform and its filled projection
+// to the bottom of the 160 x 120 screen.
 module draw_platform #(
     parameter integer SLANT_X = 6
 ) (
@@ -15,11 +15,6 @@ module draw_platform #(
     input wire [7:0] h,
     input wire [8:0] top_color,
     input wire [8:0] side_color,
-    input wire occlude,
-    input wire signed [9:0] below_px,
-    input wire signed [9:0] below_py,
-    input wire [7:0] below_w,
-    input wire [7:0] below_h,
     output reg [7:0] x,
     output reg [6:0] y,
     output reg [8:0] color,
@@ -30,16 +25,17 @@ module draw_platform #(
 
     reg busy;
     reg signed [11:0] rx, ry;
-    reg signed [11:0] lower_x, lower_y;
-    reg [7:0] rw, rh, lower_w, lower_h;
+    reg [7:0] rw, rh;
     reg [8:0] top_c, side_c;
-    reg clip_lower;
     reg [7:0] row;
     reg signed [11:0] cur_y, cur_x;
 
     wire signed [11:0] shape_bottom = ry + $signed({4'b0000, rh});
     wire signed [11:0] side_left = rx + SLANT_X;
-    wire signed [11:0] top_shift = (rh != 0) ? ((row * SLANT_X) / rh) : 12'sd0;
+    // slant offset of this row, without a divider (see slant_shift.v)
+    wire [3:0] top_shift_u;
+    slant_shift #(.SLANT(SLANT_X)) top_slant (.row(row), .h(rh), .shift(top_shift_u));
+    wire signed [11:0] top_shift = $signed({8'b00000000, top_shift_u});
     wire signed [11:0] top_left = rx + top_shift;
 
     // In the platform's height, draw the slanted top plus its narrow wedge.
@@ -49,20 +45,14 @@ module draw_platform #(
                                  ? top_left + $signed({4'b0000, rw})
                                  : side_left + $signed({4'b0000, rw});
 
-    wire signed [11:0] below_bottom = lower_y + $signed({4'b0000, lower_h});
-    wire [7:0] below_row = cur_y - lower_y;
-    wire signed [11:0] below_shift = (lower_h != 0) ? ((below_row * SLANT_X) / lower_h) : 12'sd0;
-    wire signed [11:0] below_left = lower_x + below_shift;
-    wire below_top_pixel = clip_lower && (lower_w != 0) && (lower_h != 0)
-                        && (cur_y >= lower_y) && (cur_y < below_bottom)
-                        && (cur_x >= below_left)
-                        && (cur_x < below_left + $signed({4'b0000, lower_w}));
 
     wire signed [11:0] depth_below_face = cur_y - shape_bottom;
     // One RGB step immediately below the top face, then one more every 8 rows.
-    wire [3:0] shade_amount = (cur_y < shape_bottom) ? 4'd1
-                            : (depth_below_face >= 12'sd48) ? 4'd7
-                            : 4'd1 + depth_below_face[11:3];
+    // band 0 = top-1 (darker than the face); band 1 = top+1 (lighter); then keeps brightening to white
+	wire [3:0] shade_amount = (cur_y < shape_bottom)      ? 4'd1
+									: (depth_below_face >= 12'sd48) ? 4'd7
+									: (depth_below_face <  12'sd8)  ? 4'd1
+									: 4'd2 + {1'b0, depth_below_face[5:3]};
 
     wire current_row_top = (cur_y < shape_bottom) && (cur_x >= top_left);
     wire pixel_in_screen = (cur_x >= 0) && (cur_x < 160)
@@ -100,11 +90,6 @@ module draw_platform #(
             rh <= 8'd0;
             top_c <= 9'd0;
             side_c <= 9'd0;
-            lower_x <= 12'sd0;
-            lower_y <= 12'sd0;
-            lower_w <= 8'd0;
-            lower_h <= 8'd0;
-            clip_lower <= 1'b0;
         end else begin
             plot <= 1'b0;
             done <= 1'b0;
@@ -116,11 +101,6 @@ module draw_platform #(
                 rh <= h;
                 top_c <= top_color;
                 side_c <= side_color;
-                lower_x <= {{2{below_px[9]}}, below_px};
-                lower_y <= {{2{below_py[9]}}, below_py};
-                lower_w <= below_w;
-                lower_h <= below_h;
-                clip_lower <= occlude;
                 row <= 8'd0;
                 cur_y <= {{2{py[9]}}, py};
                 cur_x <= {{2{px[9]}}, px};
@@ -135,8 +115,7 @@ module draw_platform #(
                 y <= cur_y[6:0];
                 color <= current_row_top ? top_c : brighten(side_c, shade_amount);
                 plot <= pixel_in_screen
-                     && (cur_x >= row_left) && (cur_x < row_right)
-                     && !( !current_row_top && below_top_pixel );
+							&& (cur_x >= row_left) && (cur_x < row_right);
 
                 if (cur_x + 12'sd1 >= row_right) begin
                     if (cur_y >= SCREEN_BOTTOM) begin
