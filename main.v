@@ -162,6 +162,7 @@ module main #(
 	localparam [2:0] N_PLAT     = 3'd3;			//platform slots 0..2
 	localparam [2:0] IDX_SPRITE = 3'd3;			//draw_idx value meaning "the sprite"
 	localparam [2:0] IDX_HUD    = 3'd4;			//draw_idx value meaning the score/combo HUD
+	localparam [2:0] IDX_BAR    = 3'd5;			//draw_idx value meaning the charge bar (last thing drawn in a pass)
 
 	localparam [9:0] MAX_DIST = 10'd100;			//longest jump in pixels (100 charge ticks = 2 s)
 
@@ -173,10 +174,10 @@ module main #(
 	//  game state
 	//=====================================================================
 
-reg [3:0] state;	
-localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one rectangle at a time
+	reg [3:0] state;	
+	localparam S_DRAW        = 4'd0,	//draw platforms 0..2, the sprite, the HUD and the charge bar, one at a time
 	           S_DRAW_WAIT   = 4'd1,
-	           S_IDLE        = 4'd2,	//wait for a jump
+	           S_IDLE        = 4'd2,	//wait for a jump (also: aim arrow, charge bar updates)
 	           S_ERASE       = 4'd3,	//erase the sprite (a jump) or everything (a slide step)
 	           S_ERASE_WAIT  = 4'd4,	//after the sprite is erased: landing check, or move on in a slide
 	           S_CLEAR       = 4'd5,	//white screen after every reset
@@ -184,7 +185,10 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 	           S_ROTATE_WAIT = 4'd7,	//wait for the discarded platform to be erased
 	           S_PAUSE       = 4'd8,	//1 s after a landing, then a short pause between slide steps
 	           S_SLIDE       = 4'd9,	//everything erased: move sprite + platforms 1 pixel, then redraw
-		   S_ARROW 	 = 4'd10;
+	           S_ARROW       = 4'd10,	//draw or erase the aim arrow, one pixel at a time
+	           S_BAR         = 4'd11,	//start a charge bar repaint (idle only)
+	           S_BAR_WAIT    = 4'd12;	//wait for it to finish
+
 	//sprite position (top-left corner, signed screen coordinates)
 	reg signed [9:0] sprite_x;
 	reg signed [9:0] sprite_y;
@@ -205,7 +209,7 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 	reg        [8:0] d_side_color;
 	reg              sprite_start;
 	reg              platform_start;
-	reg        [2:0] draw_idx;		//0..2 = platform slot, 3 = the sprite
+	reg        [2:0] draw_idx;		//0..2 = platform (drawn far to near), 3 = sprite, 4 = HUD, 5 = charge bar
 	wire 		  [2:0] slot = N_PLAT - 3'd1 - draw_idx;
 
 	reg        landed;			//a jump just landed: wait 1 s before sliding back
@@ -284,6 +288,36 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 			hold_count <= 10'd0;
 		end
 	end
+
+
+	//=====================================================================
+	//  CHARGE BAR  (below the HUD, left edge of the screen)
+	//  bar_level follows hold_count (0..100). bar_drawn is what is currently on screen and is the value
+	//  handed to the bar drawer, so the picture always matches bar_drawn. In S_IDLE the bar is repainted
+	//  whenever bar_level != bar_drawn (it grows while space is held, and empties after the jump).
+	//=====================================================================
+	wire [6:0] bar_level = (hold_count >= 10'd100) ? 7'd100 : hold_count[6:0];	// 100 = MAX_DIST
+	reg  [6:0] bar_drawn;
+	reg        bar_start;
+	reg        draw_is_bar;
+	wire [7:0] bar_x;
+	wire [6:0] bar_y;
+	wire [8:0] bar_color;
+	wire       bar_plot, bar_done;
+
+	draw_charge_bar bar_inst (
+		.clk    (CLOCK_50),
+		.resetn (resetn),
+		.start  (bar_start),
+		.level  (bar_drawn),
+		.x      (bar_x),
+		.y      (bar_y),
+		.color  (bar_color),
+		.plot   (bar_plot),
+		.done   (bar_done)
+	);
+
+
 	//=====================================================================
 	//  AIM ARROW
 	//=====================================================================
@@ -508,7 +542,7 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 		.plot       (hud_plot),
 		.done       (hud_done)
 	);
-	assign done = draw_is_hud ? hud_done : draw_is_platform ? platform_done : sprite_done;
+	assign done = draw_is_bar ? bar_done : draw_is_hud ? hud_done : draw_is_platform ? platform_done : sprite_done;
 
 	wire [7:0] go_x;
 	wire [6:0] go_y;
@@ -529,11 +563,12 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 		.hex_ones   (HEX4)
 	);
 
-	//GameOver > clear > rectangle drawer
-	assign scr_x  = go_active ? go_x     : clr_active ? clr_x : draw_is_hud ? hud_x : draw_is_platform ? plat_draw_x : spr_x;
-	assign scr_y  = go_active ? go_y     : clr_active ? clr_y : draw_is_hud ? hud_y : draw_is_platform ? plat_draw_y : spr_y;
-	assign colour = go_active ? go_color : clr_active ? WHITE : draw_is_hud ? hud_color : draw_is_platform ? plat_draw_color : spr_color;
-	assign plot   = go_active ? go_plot  : clr_active ? 1'b1  : draw_is_hud ? hud_plot : draw_is_platform ? plat_draw_plot : spr_plot;
+	//Mux for vga writing
+	//GameOver > clear > charge bar > HUD > platform drawer > rectangle drawer
+	assign scr_x  = go_active ? go_x     : clr_active ? clr_x : draw_is_bar ? bar_x     : draw_is_hud ? hud_x     : draw_is_platform ? plat_draw_x     : spr_x;
+	assign scr_y  = go_active ? go_y     : clr_active ? clr_y : draw_is_bar ? bar_y     : draw_is_hud ? hud_y     : draw_is_platform ? plat_draw_y     : spr_y;
+	assign colour = go_active ? go_color : clr_active ? WHITE : draw_is_bar ? bar_color : draw_is_hud ? hud_color : draw_is_platform ? plat_draw_color : spr_color;
+	assign plot   = go_active ? go_plot  : clr_active ? 1'b1  : draw_is_bar ? bar_plot  : draw_is_hud ? hud_plot  : draw_is_platform ? plat_draw_plot  : spr_plot;
 
 
 	//=====================================================================
@@ -554,19 +589,21 @@ localparam S_DRAW        = 4'd0,	//draw platforms 0..2 and then the sprite, one 
 			draw_is_platform <= 1'b0;
 			draw_is_hud <= 1'b0;
 			hud_start <= 1'b0;
+			draw_is_bar <= 1'b0;
+			bar_start   <= 1'b0;
+			bar_drawn   <= 7'd0;
 			draw_idx   <= 3'd0;
 			landed     <= 1'b0;
 			sliding    <= 1'b0;
 			rot_erase  <= 1'b0;
 			wait_count <= 26'd0;
 			arrow_on      <= 1'b0;
-arrow_erasing <= 1'b0;
-arrow_angle   <= 10'd90;
-arrow_idx     <= 4'd0;
-arrow_phase   <= 2'd0;
-arrow_after   <= S_IDLE;
-draw_idx    <= 3'd0;
-jump_pend     <= 1'b0;
+			arrow_erasing <= 1'b0;
+			arrow_angle   <= 10'd90;
+			arrow_idx     <= 4'd0;
+			arrow_phase   <= 2'd0;
+			arrow_after   <= S_IDLE;
+			jump_pend     <= 1'b0;
 
 			//slot 0: nothing behind the sprite yet
 			plat_x[0] <= 10'sd0;   plat_y[0] <= 10'sd0;   plat_w[0] <= 8'd0;   plat_h[0] <= 8'd0; plat_color[0] <= PLAT_TOP_2; plat_fill_color[0] <= PLAT_FILL_2;
@@ -580,9 +617,16 @@ jump_pend     <= 1'b0;
 			sprite_start <= 1'b0;
 			platform_start <= 1'b0;
 			hud_start <= 1'b0;
-			// Preserve a jump request if it happens while the arrow is being drawn
-			if (move_req && state == S_ARROW && arrow_after != S_ERASE)
-   		  		jump_pend <= 1'b1;
+			bar_start <= 1'b0;
+
+			// Keep a jump request that arrives while the idle-time drawing is busy (arrow erase / scene redraw /
+			// charge bar repaint), so releasing space at that moment is not lost. Presses during the landing pause
+			// and the slide-back are still ignored.
+			if (move_req && !landed && !sliding &&
+			    ((state == S_ARROW && arrow_after != S_ERASE) ||
+			     state == S_DRAW || state == S_DRAW_WAIT || state == S_BAR || state == S_BAR_WAIT))
+				jump_pend <= 1'b1;
+
 			case (state)
 				//---------------------------------------------------------------
 				S_CLEAR:
@@ -592,7 +636,7 @@ jump_pend     <= 1'b0;
 					end
 
 				//---------------------------------------------------------------
-				//draw platform draw_idx (skipping empty slots), or the sprite when draw_idx == 3
+				//one rectangle per visit: platform slots (far to near), the sprite, the HUD, the charge bar
 				S_DRAW: begin
 					if (draw_idx < N_PLAT) begin
 						if (plat_w[slot] == 8'd0 || plat_h[slot] == 8'd0)
@@ -620,19 +664,28 @@ jump_pend     <= 1'b0;
 						draw_is_hud <= 1'b0;
 						sprite_start <= 1'b1;
 						state <= S_DRAW_WAIT;
-					end else begin
+					end else if (draw_idx == IDX_HUD) begin
 						draw_is_platform <= 1'b0;
 						draw_is_hud <= 1'b1;
 						hud_start <= 1'b1;
+						state <= S_DRAW_WAIT;
+					end else begin						//draw_idx == IDX_BAR
+						bar_drawn <= bar_level;				//the bar drawer copies this value
+						draw_is_bar <= 1'b1;
+						bar_start <= 1'b1;
 						state <= S_DRAW_WAIT;
 					end
 				end
 
 				S_DRAW_WAIT:
 					if (done) begin
-						if (draw_idx == IDX_HUD) begin
+						if (draw_idx == IDX_BAR) begin
+							draw_is_bar <= 1'b0;
 							wait_count <= 26'd0;
 							state <= (landed || sliding) ? S_PAUSE : S_IDLE;
+						end else if (draw_idx == IDX_HUD) begin
+							draw_idx <= IDX_BAR;
+							state <= S_DRAW;
 						end else if (draw_idx == IDX_SPRITE) begin
 							draw_idx <= IDX_HUD;
 							state <= S_DRAW;
@@ -661,9 +714,11 @@ jump_pend     <= 1'b0;
 				end
 
 				//---------------------------------------------------------------
+				//idle: jump > aim arrow > charge bar
 				S_IDLE:
 					if (move_req || jump_pend) begin
 						jump_pend <= 1'b0;
+						draw_idx  <= IDX_SPRITE;				//a jump only erases the sprite
 						if (arrow_on) begin				//the jump starts: hide the arrow first
 							arrow_erasing <= 1'b1;
 							arrow_idx     <= 4'd0;
@@ -673,10 +728,11 @@ jump_pend     <= 1'b0;
 						end else
 							state <= S_ERASE;
 					end else if (arrow_on && arrow_angle != angle) begin
-						arrow_erasing <= 1'b1;				//the angle changed: erase the old arrow
-						arrow_idx     <= 3'd0;
+						arrow_erasing <= 1'b1;				//the angle changed: erase the old arrow...
+						arrow_idx     <= 4'd0;
 						arrow_phase   <= 2'd0;
-						arrow_after   <= S_DRAW;
+						arrow_after   <= S_DRAW;			//...then repaint the platforms, sprite, HUD and bar over it
+						draw_idx      <= 3'd0;				//(the white erase also whitened the platform pixels under the arrow)
 						state         <= S_ARROW;
 					end else if (!arrow_on) begin
 						arrow_angle   <= angle;				//draw the arrow for the current angle
@@ -685,7 +741,11 @@ jump_pend     <= 1'b0;
 						arrow_phase   <= 2'd0;
 						arrow_after   <= S_IDLE;
 						state         <= S_ARROW;
-					end//draw or erase the arrow, one pixel at a time
+					end else if (bar_level != bar_drawn) begin
+						state <= S_BAR;					//the charge changed: repaint the bar
+					end
+
+				//draw or erase the arrow, one pixel at a time
 				S_ARROW: begin
 					case (arrow_phase)
 						2'd0: arrow_phase <= 2'd1;			//jump_calc's output is registered: wait one clock
@@ -696,8 +756,8 @@ jump_pend     <= 1'b0;
 							d_h     <= 8'd1;
 							d_color <= arrow_erasing ? WHITE : ARROW_COLOR;
 							draw_is_platform <= 1'b0;
-draw_is_hud      <= 1'b0;
-sprite_start     <= 1'b1;
+							draw_is_hud      <= 1'b0;
+							sprite_start     <= 1'b1;
 							arrow_phase <= 2'd2;
 						end
 						default: if (done) begin
@@ -712,7 +772,22 @@ sprite_start     <= 1'b1;
 					endcase
 				end
 
+				//---------------------------------------------------------------
+				//repaint the charge bar (idle only)
+				S_BAR: begin
+					bar_drawn   <= bar_level;
+					draw_is_bar <= 1'b1;
+					bar_start   <= 1'b1;
+					state       <= S_BAR_WAIT;
+				end
 
+				S_BAR_WAIT:
+					if (done) begin
+						draw_is_bar <= 1'b0;
+						state       <= S_IDLE;
+					end
+
+				//---------------------------------------------------------------
 				//erase platform draw_idx (a slide step) or the sprite (draw_idx == 3), in white
 				S_ERASE: begin
 					if (draw_idx < N_PLAT) begin
