@@ -67,15 +67,20 @@ module main #(
 	//=====================================================================
 	//  keyboard
 	//=====================================================================
-	ps2 ps2_inst (
+	
+	//the old PS/2 debug outputs are parked on unused wires: HEX0..5 now show score and combo (see the bottom of the file)
+	wire [6:0] unused_ps2_h3, unused_ps2_h2, unused_ps2_h1, unused_ps2_h0;
+	wire [6:0] unused_key_h3, unused_key_h2, unused_key_h1, unused_key_h0;
+	
+	ps2_inst (
 		.clk            (CLOCK_50),
 		.rst_n          (resetn),
 		.ps2_clk        (PS2_CLK),
 		.ps2_data       (PS2_DAT),
-		.byte_h_digit_h (HEX3),
-		.byte_h_digit_l (HEX2),
-		.byte_l_digit_h (HEX1),
-		.byte_l_digit_l (HEX0)
+		.byte_h_digit_h (unused_ps2_h3),
+		.byte_h_digit_l (unused_ps2_h2),
+		.byte_l_digit_h (unused_ps2_h1),
+		.byte_l_digit_l (unused_ps2_h0)
 	);
 
 	wire space_down, space_press, space_release;
@@ -85,10 +90,10 @@ module main #(
 	key_detect keys (
 		.clk            (CLOCK_50),
 		.resetn         (resetn),
-		.HEX3           (HEX3),
-		.HEX2           (HEX2),
-		.HEX1           (HEX1),
-		.HEX0           (HEX0),
+		.HEX3           (unused_key_h3),
+		.HEX2           (unused_key_h2),
+		.HEX1           (unused_key_h1),
+		.HEX0           (unused_key_h0),
 		.space_down     (space_down),
 		.space_pressed  (space_press),
 		.space_released (space_release),
@@ -134,6 +139,7 @@ module main #(
 	//=====================================================================
 	localparam [8:0] WHITE      = 9'b111_111_111;
 	localparam [8:0] BLACK      = 9'b000_000_000;
+	localparam [8:0] SPRITE_BLUE= 9'b000_000_100; //same as HUD blue
 	
 	localparam [8:0] PLAT_TOP_0  = 9'b011_100_101;
 	localparam [8:0] PLAT_FILL_0 = 9'b001_010_011;
@@ -143,10 +149,6 @@ module main #(
 	localparam [8:0] PLAT_FILL_2 = 9'b100_001_010; 
 	localparam integer PLATFORM_SLANT_X = 6;
 
-	localparam [7:0] SPRITE_W = 8'd4;
-	localparam [7:0] SPRITE_H = 8'd8;
-	localparam integer SPRITE_HALF_W = 2;			
-	localparam integer SPRITE_HALF_H = 4;
 
 	//the sprite's home position: centre column 80, 20 pixels above the bottom of the screen
 	localparam signed [9:0] HOME_X = 10'sd78;
@@ -236,10 +238,16 @@ module main #(
 	//Score is capped at 999 for the on-screen three-digit display.
 	reg [9:0] score_value;
 	reg [10:0] combo_multiplier;
+	wire [3:0] score_hund = (score_value / 10'd100) % 10'd10;
+	wire [3:0] score_hundreds = score_value / 10'd100;
 	wire [3:0] score_tens = (score_value / 10'd10) % 10'd10;
 	wire [3:0] score_ones = score_value % 10'd10;
 
-
+   //combo multiplier (0..512) as three digits
+   wire [3:0] combo_hund = (combo_multiplier / 11'd100) % 11'd10;
+   wire [3:0] combo_tens = (combo_multiplier / 11'd10) % 11'd10;
+   wire [3:0] combo_ones = combo_multiplier % 11'd10;
+		  
 	//=====================================================================
 	//  distance (hold space) and angle (W / S)
 	//=====================================================================
@@ -582,19 +590,25 @@ module main #(
 	wire [6:0] go_y;
 	wire [8:0] go_color;
 	wire       go_plot;
-
+	wire [6:0] go_hex_hund, go_hex_tens, go_hex_ones;        //blinking score from the game over screen
+	
+	
 	GameOver overScreen (
 		.clk        (CLOCK_50),
 		.resetn     (resetn),
 		.start      (go_active),
+      .score_hund (score_hund),
 		.score_tens (score_tens),
 		.score_ones (score_ones),
 		.x          (go_x),
 		.y          (go_y),
 		.color      (go_color),
 		.plot       (go_plot),
-		.hex_tens   (HEX5),
-		.hex_ones   (HEX4)
+		.hex_tens   (gameOverHEX5),
+		.hex_ones   (gameOverHEX4),
+		.hex_hund   (go_hex_hund),
+		.hex_tens   (go_hex_tens),
+		.hex_ones   (go_hex_ones)
 	);
 
 	//Mux for vga writing
@@ -713,10 +727,10 @@ module main #(
 					end else if (draw_idx == IDX_SPRITE) begin
 						d_x <= sprite_x;
 						d_y <= sprite_y;
-						d_w <= SPRITE_W;
-						d_h <= SPRITE_H;
-						d_color <= BLACK;
-						d_side_color <= BLACK;
+						d_w <= sprite_w;
+						d_h <= sprite_h;
+						d_color <= SPRITE_BLUE;
+						d_side_color <= SPRITE_BLUE;
 						draw_is_platform <= 1'b0;
 						draw_is_hud <= 1'b0;
 						sprite_start <= 1'b1;
@@ -866,8 +880,8 @@ module main #(
 					end else begin				//erase the sprite
 						d_x <= sprite_x;
 						d_y <= sprite_y;
-						d_w <= SPRITE_W;
-						d_h <= SPRITE_H;
+						d_w <= sprite_w;
+						d_h <= sprite_h;
 						d_color <= WHITE;
 						d_side_color <= WHITE;
 						draw_is_platform <= 1'b0;
@@ -1003,8 +1017,41 @@ module main #(
 			end
 		end
 	end
-
-	assign LEDR = {7'b0, s_down, w_down, space_down};
+	
+	//=====================================================================
+	//  HEX displays:  HEX5 HEX4 HEX3 = score (hundreds, tens, ones)
+	//                 HEX2 HEX1 HEX0 = combo multiplier
+	//  On the game over screen the score digits are driven by GameOver (blinking) instead.
+	
+	//LED displays: works similarly to the charge bar: one led turns on every charge tick, up to 100 ticks (2 seconds)
+	// full charge is 2 seconds, where all LEDS are turned on
+	//=====================================================================
+  wire [6:0] seg_s2, seg_s1, seg_s0, seg_c2, seg_c1, seg_c0;
+        hex hs2 (.in(score_hund), .out(seg_s2));
+        hex hs1 (.in(score_tens), .out(seg_s1));
+        hex hs0 (.in(score_ones), .out(seg_s0));
+		  hex hc2 (.in(combo_hund), .out(seg_c2));
+		  hex hc1 (.in(combo_tens), .out(seg_c1));
+		  hex hc0 (.in(combo_ones), .out(seg_c0));
+		  
+	assign HEX5 = go_active ? go_hex_hund : seg_s2;
+	assign HEX4 = go_active ? go_hex_tens : seg_s1;
+	assign HEX3 = go_active ? go_hex_ones : seg_s0;
+	assign HEX2 = seg_c2;
+	assign HEX1 = seg_c1;
+	assign HEX0 = seg_c0;
+	
+	assign LEDR = (hold_count >= 10'd10)  ? 10'b0000000001 :
+              (hold_count >= 10'd20)  ? 10'b0000000011 :
+              (hold_count >= 10'd30)  ? 10'b0000000111 :
+              (hold_count >= 10'd40)  ? 10'b0000001111 :
+              (hold_count >= 10'd50)  ? 10'b0000011111 :
+              (hold_count >= 10'd60)  ? 10'b0000111111 :
+              (hold_count >= 10'd70)  ? 10'b0001111111 :
+              (hold_count >= 10'd80)  ? 10'b0011111111 :
+              (hold_count >= 10'd90)  ? 10'b0111111111 :
+              (hold_count >= 10'd100) ? 10'b1111111111 :
+                                         10'b0000000000;
 
 endmodule
 

@@ -2,7 +2,8 @@ module GameOver(
 	 input  wire       clk,
     input  wire       resetn,
     input  wire       start,
-    input  wire [3:0] score_tens,     // BCD digits
+    input  wire [3:0] score_hund,     // BCD digits
+    input  wire [3:0] score_tens,
     input  wire [3:0] score_ones,
 	 
     output reg  [7:0] x,
@@ -10,14 +11,15 @@ module GameOver(
     output reg  [8:0] color,
     output reg        plot,
 	 
-    // active-low 7-seg outputs for HEX5 / HEX4
+    // active-low 7-seg outputs for HEX5 / HEX4 / HEX3
+    output wire [6:0] hex_hund,
     output wire [6:0] hex_tens,
     output wire [6:0] hex_ones
 	 ); 
 	 
 	/*
 	GAME OVER Screen: Fills the screen with background colour and writes "GAME OVER"
-	and blinks the score on HEX4 and HEX5
+	and blinks the score on HEX5, HEX4 and HEX3
 	
 	- Stays in GAME_OVER state until resetn is pressed (KEY[0])
 	- Same style as draw_sprite where x/y/color/plot are plugged into VGA adapter
@@ -219,7 +221,7 @@ module GameOver(
 	end
 	
 	
-	//blink score on HEX4 and HEX5: 1.5s on, 0.5s off
+	//blink score on HEX5, HEX4 and HEX3: 1.5s on, 0.5s off
 	
 	 // FSM states (variable assignment)
     localparam [1:0] B_ON1 = 2'd0,
@@ -251,10 +253,12 @@ module GameOver(
 
 	wire show = (state==S_HOLD) && (blink_state != B_GAP);
 
-	wire [6:0] seg_tens, seg_ones;
+	wire [6:0] seg_hund, seg_tens, seg_ones;
+   hex h_hund (.in(score_hund), .out(seg_hund));
    hex h_tens (.in(score_tens), .out(seg_tens));
    hex h_ones (.in(score_ones), .out(seg_ones));
 
+   assign hex_hund = show ? seg_hund : 7'b1111111;
    assign hex_tens = show ? seg_tens : 7'b1111111;   // active-low, so all 1s = off
    assign hex_ones = show ? seg_ones : 7'b1111111;
 	 
