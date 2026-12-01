@@ -1,18 +1,11 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-//  Bird's-eye jumping game.
-//  Three platform slots with fixed roles:
-//      slot 0 = the platform the sprite just left (scrolls off the bottom of the screen)
-//      slot 1 = the platform the sprite is standing on
-//      slot 2 = the next target
-//  A jump lands on slot 2 (score, slots rotate, a new random slot 2 is made), on slot 1 (stay), or it is game over.
-//  After a landing the whole scene (sprite + all platforms) slides back so the sprite returns to its home spot.
-
 module main #(
     parameter TICK_COUNT = 4999999,
     parameter WAIT_1S_COUNT = 49999999,
-    parameter SLIDE_DELAY_COUNT = 499999
+    parameter SLIDE_DELAY_COUNT = 499999,
+    parameter FLY_DELAY_COUNT = 799999		//16 ms
 ) (
 	input wire CLOCK_50,            // On Board 50 MHz
 
@@ -39,7 +32,7 @@ module main #(
 	output wire VGA_CLK
 );
 
-	//power-on reset: holds everything in reset for ~15 clocks after the FPGA is programmed
+	//power-on reset
 	reg [3:0] por = 4'd0;
 	always @(posedge CLOCK_50)
 		if (por != 4'hF) por <= por + 4'd1;
@@ -49,7 +42,7 @@ module main #(
 	//=====================================================================
 	//  clocks
 	//=====================================================================
-	//100 ms tick: auto-repeat of the angle keys
+	//100 ms tick
 	reg [25:0] slow_count;
 	wire tick = (slow_count == TICK_COUNT);
 	always @(posedge CLOCK_50) begin
@@ -60,7 +53,7 @@ module main #(
 	end
 
 	//charge clock: while space is held the jump distance grows by 1 pixel per charge tick
-	localparam [25:0] CHARGE_CYCLES = 26'd999999;	//20 ms  (old behaviour: 4999999 = 100 ms)
+	localparam [25:0] CHARGE_CYCLES = 26'd999999;	//20 ms
 	reg [25:0] charge_count;
 	wire charge_tick = (charge_count == CHARGE_CYCLES);
 	always @(posedge CLOCK_50) begin
@@ -152,17 +145,17 @@ module main #(
 
 	localparam [7:0] SPRITE_W = 8'd4;
 	localparam [7:0] SPRITE_H = 8'd8;
-	localparam integer SPRITE_HALF_W = 2;			//integers are signed on purpose
+	localparam integer SPRITE_HALF_W = 2;			
 	localparam integer SPRITE_HALF_H = 4;
 
-	//the sprite's home position (top-left corner): centre column 80, 20 pixels above the bottom of the screen
+	//the sprite's home position: centre column 80, 20 pixels above the bottom of the screen
 	localparam signed [9:0] HOME_X = 10'sd78;
 	localparam signed [9:0] HOME_Y = 10'sd92;
 
-	localparam [2:0] N_PLAT     = 3'd3;			//platform slots 0..2
-	localparam [2:0] IDX_SPRITE = 3'd3;			//draw_idx value meaning "the sprite"
-	localparam [2:0] IDX_HUD    = 3'd4;			//draw_idx value meaning the score/combo HUD
-	localparam [2:0] IDX_BAR    = 3'd5;			//draw_idx value meaning the charge bar (last thing drawn in a pass)
+	localparam [2:0] N_PLAT     = 3'd3;			//platform slots
+	localparam [2:0] IDX_SPRITE = 3'd3;			//sprite location
+	localparam [2:0] IDX_HUD    = 3'd4;			//score/combo HUD
+	localparam [2:0] IDX_BAR    = 3'd5;			//charge bar
 
 	localparam [9:0] MAX_DIST = 10'd100;			//longest jump in pixels (100 charge ticks = 2 s)
 
@@ -187,13 +180,14 @@ module main #(
 	           S_SLIDE       = 4'd9,	//everything erased: move sprite + platforms 1 pixel, then redraw
 	           S_ARROW       = 4'd10,	//draw or erase the aim arrow, one pixel at a time
 	           S_BAR         = 4'd11,	//start a charge bar repaint (idle only)
-	           S_BAR_WAIT    = 4'd12;	//wait for it to finish
+	           S_BAR_WAIT    = 4'd12,	//wait for it to finish
+	           S_FLY         = 4'd13;	//advance the jump animation
 
 	//sprite position (top-left corner, signed screen coordinates)
 	reg signed [9:0] sprite_x;
 	reg signed [9:0] sprite_y;
 
-	//platforms: top-left corner (signed x AND y) and size. width or height 0 = empty slot
+	//platforms: position and size. width or height 0 = empty slot
 	reg signed [9:0] plat_x [0:2];
 	reg signed [9:0] plat_y [0:2];
 	reg        [7:0] plat_w [0:2];
@@ -201,7 +195,7 @@ module main #(
 	reg        [8:0] plat_color [0:2];
 	reg        [8:0] plat_fill_color [0:2];
 
-	//Shared geometry/color inputs, with a separate start pulse for each drawer.
+	//Shared geometry/color inputs, separate start pulse for each drawer.
 	reg signed [9:0] d_x;
 	reg signed [9:0] d_y;
 	reg        [7:0] d_w, d_h;
@@ -209,7 +203,7 @@ module main #(
 	reg        [8:0] d_side_color;
 	reg              sprite_start;
 	reg              platform_start;
-	reg        [2:0] draw_idx;		//0..2 = platform (drawn far to near), 3 = sprite, 4 = HUD, 5 = charge bar
+	reg        [2:0] draw_idx;		
 	wire 		  [2:0] slot = N_PLAT - 3'd1 - draw_idx;
 
 	reg        landed;			//a jump just landed: wait 1 s before sliding back
@@ -219,6 +213,26 @@ module main #(
 
 	wire at_home = (sprite_x == HOME_X) && (sprite_y == HOME_Y);
 
+
+	//=====================================================================
+	//  JUMP ANIMATION (projectile motion)
+	//=====================================================================
+	localparam [25:0] FLY_DELAY = FLY_DELAY_COUNT;
+	localparam [5:0]  FLY_STEPS = 6'd32;
+	localparam [7:0]  HOP_BASE  = 8'd4;			//hop height = HOP_BASE + distance / 4
+	localparam integer BOTTOM_Y = 112;			//120 - SPRITE_H: sprite sitting on the bottom edge of the screen
+
+	reg               flying;				//a jump is being animated 
+	reg               falling;				//the arc is over and it missed: falling straight down
+	reg               at_bottom;			//the sprite reached the bottom of the screen
+	reg        [3:0]  fall_v;				//fall speed in pixels per frame
+	reg        [5:0]  fly_k;				//frames of the arc done so far, 0..32
+	reg signed [9:0]  fly_x0, fly_y0;		//where the jump started
+	reg        [9:0]  fly_ang, fly_dist;	//the jump's angle and distance
+											
+	//=====================================================================
+	//  SCORE
+	//=====================================================================
 	//Score is capped at 999 for the on-screen three-digit display.
 	reg [9:0] score_value;
 	reg [10:0] combo_multiplier;
@@ -263,12 +277,30 @@ module main #(
 
 	jump_calc calc(
 		.clk     (CLOCK_50),
-		.angle   (move_angle),
-		.dist    (move_dist),
+		.angle   (flying ? fly_ang  : move_angle),
+		.dist    (flying ? fly_dist : move_dist),
 		.dx_mag  (jump_dx),
 		.dx_side (jump_side),
 		.dy_mag  (jump_dy)
 	);
+
+	//the next frame of the arc (k + 1) and of the fall
+	wire [5:0]  fly_k1   = fly_k + 1'b1;
+	wire [8:0]  fly_t    = fly_k1 * (6'd32 - fly_k1);					//k * (32 - k): 0 at both ends, 256 in the middle
+	wire [15:0] fx_prod  = jump_dx * fly_k1;
+	wire [15:0] fy_prod  = jump_dy * fly_k1;
+	wire [9:0]  fx_off   = fx_prod[14:5];							//dx * k / 32
+	wire [9:0]  fy_off   = fy_prod[14:5];							//dy * k / 32
+	wire [7:0]  fly_hop  = fly_dist[9:2] + HOP_BASE;
+	wire [16:0] hop_prod = fly_hop * fly_t;
+	wire [7:0]  hop_off  = hop_prod[15:8];							//hop * k * (32 - k) / 256
+
+	wire signed [11:0] fly_nx  = jump_side ? (fly_x0 - $signed({2'b00, fx_off})) : (fly_x0 + $signed({2'b00, fx_off}));
+	wire signed [11:0] fly_ny0 = fly_y0 - $signed({2'b00, fy_off}) - $signed({4'b0000, hop_off});
+	wire signed [11:0] fly_ny  = fly_ny0[11] ? 12'sd0 : fly_ny0;	//the sprite is drawn with a 7-bit y: keep it on screen
+
+	wire signed [11:0] fall_y  = sprite_y + $signed({8'b00000000, fall_v});
+	wire               fall_to_bottom = (fall_y >= BOTTOM_Y);
 
 	always @(posedge CLOCK_50) begin
 		move_req <= 1'b0;
@@ -356,15 +388,16 @@ module main #(
 
 
 	//=====================================================================
-	//  Landing check: the sprite's bottom-center point must be on a platform's
-	//  slanted top face. This allows the sprite's upper part to peek above it.
+	//  Landing check
 	//=====================================================================
 	wire signed [11:0] jdx = $signed({2'b00, jump_dx});
 	wire signed [11:0] jdy = $signed({2'b00, jump_dy});
 
 	//where the sprite's top-left corner lands (jump_dy is "up", so y gets smaller)
-	wire signed [11:0] landing_x = jump_side ? (sprite_x - jdx) : (sprite_x + jdx);
-	wire signed [11:0] landing_y = sprite_y - jdy;
+	wire signed [9:0] org_x = flying ? fly_x0 : sprite_x;		//where the jump started
+	wire signed [9:0] org_y = flying ? fly_y0 : sprite_y;
+	wire signed [11:0] landing_x = jump_side ? (org_x - jdx) : (org_x + jdx);
+	wire signed [11:0] landing_y = org_y - jdy;
 
 	wire signed [11:0] foot_x = landing_x + SPRITE_HALF_W;
 	wire signed [11:0] foot_y = landing_y + SPRITE_H - 1;
@@ -404,8 +437,9 @@ module main #(
 	wire center2 = (foot_x >= p2_mid_x - 12'sd3) && (foot_x <= p2_mid_x + 12'sd3)
 	             && (foot_y >= p2_mid_y - 12'sd3) && (foot_y <= p2_mid_y + 12'sd3);
 
-	//the landing is decided in S_ERASE_WAIT (not while sliding: jump_dx / jump_dy are stale then)
-	wire landing_now = (state == S_ERASE_WAIT) && done && (draw_idx == IDX_SPRITE) && !sliding;
+	//the landing is decided in S_ERASE_WAIT, once the arc is over
+	wire landing_now = (state == S_ERASE_WAIT) && done && (draw_idx == IDX_SPRITE) && !sliding
+	                   && flying && !falling && (fly_k == FLY_STEPS);
 	wire score_inc   = landing_now && hit2;
 	wire [10:0] award_points = !center2 ? 11'd1
 	                        : (combo_multiplier == 11'd0) ? 11'd2
@@ -481,7 +515,7 @@ module main #(
 
 
 	//=====================================================================
-	//  rectangle drawer + game over screen + VGA write-port mux
+	//  Draw components
 	//=====================================================================
 	wire [7:0] spr_x;
 	wire [6:0] spr_y;
@@ -597,6 +631,15 @@ module main #(
 			sliding    <= 1'b0;
 			rot_erase  <= 1'b0;
 			wait_count <= 26'd0;
+			flying     <= 1'b0;
+			falling    <= 1'b0;
+			at_bottom  <= 1'b0;
+			fall_v     <= 4'd1;
+			fly_k      <= 6'd0;
+			fly_x0     <= 10'sd0;
+			fly_y0     <= 10'sd0;
+			fly_ang    <= 10'd90;
+			fly_dist   <= 10'd0;
 			arrow_on      <= 1'b0;
 			arrow_erasing <= 1'b0;
 			arrow_angle   <= 10'd90;
@@ -606,11 +649,26 @@ module main #(
 			jump_pend     <= 1'b0;
 
 			//slot 0: nothing behind the sprite yet
-			plat_x[0] <= 10'sd0;   plat_y[0] <= 10'sd0;   plat_w[0] <= 8'd0;   plat_h[0] <= 8'd0; plat_color[0] <= PLAT_TOP_2; plat_fill_color[0] <= PLAT_FILL_2;
+			plat_x[0] <= 10'sd0;   
+			plat_y[0] <= 10'sd0;   
+			plat_w[0] <= 8'd0;   
+			plat_h[0] <= 8'd0; 
+			plat_color[0] <= PLAT_TOP_2; 
+			plat_fill_color[0] <= PLAT_FILL_2;
 			//slot 1: 32 x 32 block under the sprite (x 64..95, y 84..115; the sprite is at x 78..81, y 92..99)
-			plat_x[1] <= 10'sd64;  plat_y[1] <= 10'sd84;  plat_w[1] <= 8'd32;  plat_h[1] <= 8'd32; plat_color[1] <= PLAT_TOP_0; plat_fill_color[1] <= PLAT_FILL_0;
+			plat_x[1] <= 10'sd64;  
+			plat_y[1] <= 10'sd84;  
+			plat_w[1] <= 8'd32;  
+			plat_h[1] <= 8'd32; 
+			plat_color[1] <= PLAT_TOP_0; 
+			plat_fill_color[1] <= PLAT_FILL_0;
 			//slot 2: first target, 28 x 28 (x 100..127, y 30..57)
-			plat_x[2] <= 10'sd100; plat_y[2] <= 10'sd30;  plat_w[2] <= 8'd28;  plat_h[2] <= 8'd28; plat_color[2] <= PLAT_TOP_1; plat_fill_color[2] <= PLAT_FILL_1;
+			plat_x[2] <= 10'sd100; 
+			plat_y[2] <= 10'sd30;  
+			plat_w[2] <= 8'd28;  
+			plat_h[2] <= 8'd28; 
+			plat_color[2] <= PLAT_TOP_1; 
+			plat_fill_color[2] <= PLAT_FILL_1;
 
 			state <= S_CLEAR;
 		end else begin
@@ -622,13 +680,12 @@ module main #(
 			// Keep a jump request that arrives while the idle-time drawing is busy (arrow erase / scene redraw /
 			// charge bar repaint), so releasing space at that moment is not lost. Presses during the landing pause
 			// and the slide-back are still ignored.
-			if (move_req && !landed && !sliding &&
+			if (move_req && !landed && !sliding && !flying &&
 			    ((state == S_ARROW && arrow_after != S_ERASE) ||
 			     state == S_DRAW || state == S_DRAW_WAIT || state == S_BAR || state == S_BAR_WAIT))
 				jump_pend <= 1'b1;
 
 			case (state)
-				//---------------------------------------------------------------
 				S_CLEAR:
 					if (clr_done) begin
 						draw_idx <= 3'd0;
@@ -682,7 +739,7 @@ module main #(
 						if (draw_idx == IDX_BAR) begin
 							draw_is_bar <= 1'b0;
 							wait_count <= 26'd0;
-							state <= (landed || sliding) ? S_PAUSE : S_IDLE;
+							state <= (landed || sliding || flying) ? S_PAUSE : S_IDLE;
 						end else if (draw_idx == IDX_HUD) begin
 							draw_idx <= IDX_BAR;
 							state <= S_DRAW;
@@ -695,11 +752,13 @@ module main #(
 						end
 					end
 
-				//---------------------------------------------------------------
-				//1 s after a landing, then a short pause between slide steps
+				//1 s after a landing and short pause between slide steps
 				S_PAUSE: begin
-					if (wait_count < (sliding ? SLIDE_DELAY : WAIT_1S)) begin
+					if (wait_count < (flying ? FLY_DELAY : sliding ? SLIDE_DELAY : WAIT_1S)) begin
 						wait_count <= wait_count + 1'b1;
+					end else if (flying) begin
+						draw_idx <= IDX_SPRITE;							
+						state <= at_bottom ? S_GAMEOVER : S_ERASE;
 					end else begin
 						landed <= 1'b0;
 						if (at_home) begin
@@ -707,13 +766,12 @@ module main #(
 							state <= S_IDLE;
 						end else begin
 							sliding <= 1'b1;
-							draw_idx <= 3'd0;				//erase everything, then move it
+							draw_idx <= 3'd0;			
 							state <= S_ERASE;
 						end
 					end
 				end
 
-				//---------------------------------------------------------------
 				//idle: jump > aim arrow > charge bar
 				S_IDLE:
 					if (move_req || jump_pend) begin
@@ -726,7 +784,7 @@ module main #(
 							arrow_after   <= S_ERASE;
 							state         <= S_ARROW;
 						end else
-							state <= S_ERASE;
+							state <= S_ERASE;				
 					end else if (arrow_on && arrow_angle != angle) begin
 						arrow_erasing <= 1'b1;				//the angle changed: erase the old arrow...
 						arrow_idx     <= 4'd0;
@@ -790,7 +848,7 @@ module main #(
 				//---------------------------------------------------------------
 				//erase platform draw_idx (a slide step) or the sprite (draw_idx == 3), in white
 				S_ERASE: begin
-					if (draw_idx < N_PLAT) begin
+					if (draw_idx < N_PLAT) begin			//erase the platforms
 						if (plat_w[draw_idx] == 8'd0 || plat_h[draw_idx] == 8'd0)
 							draw_idx <= draw_idx + 1'b1;
 						else begin
@@ -805,7 +863,7 @@ module main #(
 							platform_start <= 1'b1;
 							state <= S_ERASE_WAIT;
 						end
-					end else begin
+					end else begin				//erase the sprite
 						d_x <= sprite_x;
 						d_y <= sprite_y;
 						d_w <= SPRITE_W;
@@ -826,10 +884,24 @@ module main #(
 							state <= S_ERASE;
 						end else if (sliding) begin				//slide step: everything erased
 							state <= S_SLIDE;
+						end else if (!flying) begin				//a jump starts
+							flying    <= 1'b1;
+							falling   <= 1'b0;
+							at_bottom <= 1'b0;
+							fall_v    <= 4'd1;
+							fly_k     <= 6'd0;
+							fly_x0    <= sprite_x;
+							fly_y0    <= sprite_y;
+							fly_ang   <= move_angle;
+							fly_dist  <= move_dist;
+							state     <= S_FLY;
+						end else if (falling || (fly_k != FLY_STEPS)) begin	//next frame of the arc, or of the fall
+							state <= S_FLY;
 						end else if (hit2) begin				//jump landed on the NEXT platform
 							sprite_x <= landing_x[9:0];
 							sprite_y <= landing_y[9:0];
 							landed <= 1'b1;
+							flying <= 1'b0;
 							//erase the platform that is about to be discarded (slot 0), if there is one
 							if (plat_w[0] != 8'd0 && plat_h[0] != 8'd0) begin
 								d_x <= plat_x[0];
@@ -854,14 +926,16 @@ module main #(
 							sprite_x <= landing_x[9:0];
 							sprite_y <= landing_y[9:0];
 							landed <= 1'b1;
-							draw_idx <= 3'd0;					//redraw everything (also repairs the hole the erase left)
+							flying <= 1'b0;
+							draw_idx <= 3'd0;					//redraw everything
 							state <= S_DRAW;
 						end else begin
-							state <= S_GAMEOVER;					//landed in a gap, or on the platform behind
+							falling <= 1'b1;					//landed in a gap, or on the platform behind
+							fall_v  <= 4'd1;					
+							state   <= S_FLY;
 						end
 					end
 
-				//---------------------------------------------------------------
 				//wait for the discarded platform's erase, then redraw everything
 				S_ROTATE_WAIT:
 					if (!rot_erase || done) begin
@@ -869,7 +943,6 @@ module main #(
 						state <= S_DRAW;
 					end
 
-				//---------------------------------------------------------------
 				//everything is erased: move the sprite AND all platforms one step towards home, then redraw
 				S_SLIDE: begin
 					sprite_x <= sprite_x + step_x;
@@ -880,8 +953,22 @@ module main #(
 					draw_idx <= 3'd0;
 					state <= S_DRAW;
 				end
+				
+				//move the sprite one step along the arc (or down), then redraw everything
+				S_FLY: begin
+					if (falling) begin
+						sprite_y  <= fall_to_bottom ? BOTTOM_Y : fall_y[9:0];
+						at_bottom <= fall_to_bottom;
+						if (fall_v != 4'd15) fall_v <= fall_v + 1'b1;
+					end else begin
+						sprite_x <= fly_nx[9:0];
+						sprite_y <= fly_ny[9:0];
+						fly_k    <= fly_k1;
+					end
+					draw_idx <= 3'd0;
+					state <= S_DRAW;
+				end
 
-				//---------------------------------------------------------------
 				S_GAMEOVER: ;	//stay here until reset
 
 				default: state <= S_CLEAR;
@@ -891,9 +978,7 @@ module main #(
 
 
 	//=====================================================================
-	//  Score and center-hit combo. A center hit starts at x2, then doubles
-	//  the multiplier for each consecutive center hit. Any off-center target
-	//  landing scores one point and resets the combo.
+	//  Score and center-hit combo
 	//=====================================================================
 	always @(posedge CLOCK_50) begin
 		if (!resetn) begin

@@ -1,16 +1,32 @@
 
 State Machine - |main|state
-Name state.S_SLIDE state.S_PAUSE state.S_SHIFT state.S_GAMEOVER state.S_DRAW state.S_ERASE_WAIT state.S_ERASE state.S_IDLE state.S_DRAW_WAIT state.S_CLEAR 
-state.S_CLEAR 0 0 0 0 0 0 0 0 0 0 
-state.S_DRAW_WAIT 0 0 0 0 0 0 0 0 1 1 
-state.S_IDLE 0 0 0 0 0 0 0 1 0 1 
-state.S_ERASE 0 0 0 0 0 0 1 0 0 1 
-state.S_ERASE_WAIT 0 0 0 0 0 1 0 0 0 1 
-state.S_DRAW 0 0 0 0 1 0 0 0 0 1 
-state.S_GAMEOVER 0 0 0 1 0 0 0 0 0 1 
-state.S_SHIFT 0 0 1 0 0 0 0 0 0 1 
-state.S_PAUSE 0 1 0 0 0 0 0 0 0 1 
-state.S_SLIDE 1 0 0 0 0 0 0 0 0 1 
+Name state.S_FLY state.S_BAR_WAIT state.S_BAR state.S_ARROW state.S_SLIDE state.S_PAUSE state.S_ROTATE_WAIT state.S_GAMEOVER state.S_DRAW state.S_ERASE_WAIT state.S_ERASE state.S_IDLE state.S_DRAW_WAIT state.S_CLEAR 
+state.S_CLEAR 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+state.S_DRAW_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+state.S_IDLE 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+state.S_ERASE 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+state.S_ERASE_WAIT 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+state.S_DRAW 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+state.S_GAMEOVER 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+state.S_ROTATE_WAIT 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+state.S_PAUSE 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+state.S_SLIDE 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+state.S_ARROW 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+state.S_BAR 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+state.S_BAR_WAIT 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+state.S_FLY 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |main|arrow_after
+Name arrow_after.S_IDLE arrow_after.S_DRAW arrow_after.S_ERASE 
+arrow_after.S_IDLE 0 0 0 
+arrow_after.S_DRAW 1 1 0 
+arrow_after.S_ERASE 1 0 1 
+
+State Machine - |main|arrow_phase
+Name arrow_phase.00 arrow_phase.10 arrow_phase.01 
+arrow_phase.00 0 0 0 
+arrow_phase.01 1 0 1 
+arrow_phase.10 1 1 0 
 
 State Machine - |main|GameOver:overScreen|state
 Name state.S_HOLD state.S_TEXT state.S_FILL state.S_IDLE 
