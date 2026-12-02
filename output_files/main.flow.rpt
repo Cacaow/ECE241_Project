@@ -1,5 +1,5 @@
 Flow report for main
-Tue Dec 01 12:21:16 2026
+Tue Dec 01 22:36:40 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -40,15 +40,15 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +---------------------------------+---------------------------------------------+
-; Flow Status                     ; Successful - Tue Dec 01 12:21:16 2026       ;
+; Flow Status                     ; Successful - Tue Dec 01 22:36:40 2026       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; main                                        ;
 ; Top-level Entity Name           ; main                                        ;
 ; Family                          ; Cyclone V                                   ;
 ; Device                          ; 5CSEMA5F31C6                                ;
 ; Timing Models                   ; Final                                       ;
-; Logic utilization (in ALMs)     ; 1,813 / 32,070 ( 6 % )                      ;
-; Total registers                 ; 942                                         ;
+; Logic utilization (in ALMs)     ; 2,062 / 32,070 ( 6 % )                      ;
+; Total registers                 ; 941                                         ;
 ; Total pins                      ; 98 / 457 ( 21 % )                           ;
 ; Total virtual pins              ; 0                                           ;
 ; Total block memory bits         ; 172,800 / 4,065,280 ( 4 % )                 ;
@@ -67,7 +67,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/01/2026 12:16:14 ;
+; Start date & time ; 12/01/2026 22:32:58 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; main                ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+---------------+-------------+----------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id     ;
 +-------------------------------------+----------------------------------------+---------------+-------------+----------------+
-; COMPILER_SIGNATURE_ID               ; 148014620711767.179614537327276        ; --            ; --          ; --             ;
+; COMPILER_SIGNATURE_ID               ; 101329123926454.179618237858804        ; --            ; --          ; --             ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; On                                     ; --            ; --          ; eda_simulation ;
 ; EDA_MAINTAIN_DESIGN_HIERARCHY       ; On                                     ; --            ; --          ; eda_simulation ;
 ; EDA_OUTPUT_DATA_FORMAT              ; Verilog Hdl                            ; --            ; --          ; eda_simulation ;
@@ -100,12 +100,12 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:24     ; 1.0                     ; 4952 MB             ; 00:00:31                           ;
-; Fitter               ; 00:03:57     ; 1.1                     ; 7906 MB             ; 00:24:00                           ;
-; Assembler            ; 00:00:18     ; 1.0                     ; 4871 MB             ; 00:00:10                           ;
-; Timing Analyzer      ; 00:00:14     ; 2.4                     ; 5385 MB             ; 00:00:24                           ;
-; EDA Netlist Writer   ; 00:00:02     ; 1.0                     ; 4859 MB             ; 00:00:02                           ;
-; Total                ; 00:04:55     ; --                      ; --                  ; 00:25:07                           ;
+; Analysis & Synthesis ; 00:00:24     ; 1.0                     ; 4959 MB             ; 00:00:33                           ;
+; Fitter               ; 00:02:47     ; 1.1                     ; 8005 MB             ; 00:17:31                           ;
+; Assembler            ; 00:00:12     ; 1.0                     ; 4879 MB             ; 00:00:08                           ;
+; Timing Analyzer      ; 00:00:10     ; 2.7                     ; 5393 MB             ; 00:00:20                           ;
+; EDA Netlist Writer   ; 00:00:02     ; 1.0                     ; 4863 MB             ; 00:00:02                           ;
+; Total                ; 00:03:35     ; --                      ; --                  ; 00:18:34                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

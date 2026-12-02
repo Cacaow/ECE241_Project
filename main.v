@@ -68,19 +68,19 @@ module main #(
 	//  keyboard
 	//=====================================================================
 	
-	//the old PS/2 debug outputs are parked on unused wires: HEX0..5 now show score and combo (see the bottom of the file)
-	wire [6:0] unused_ps2_h3, unused_ps2_h2, unused_ps2_h1, unused_ps2_h0;
-	wire [6:0] unused_key_h3, unused_key_h2, unused_key_h1, unused_key_h0;
+	//the PS/2 module's 7-segment outputs are no longer shown on HEX0..5 (they show score and combo, see the bottom of the file),
+	//but key_detect still decodes the keys from them, so they go to wires instead of pins
+	wire [6:0] ps2_h3, ps2_h2, ps2_h1, ps2_h0;
 	
-	ps2_inst (
+	ps2 ps2_inst (
 		.clk            (CLOCK_50),
 		.rst_n          (resetn),
 		.ps2_clk        (PS2_CLK),
 		.ps2_data       (PS2_DAT),
-		.byte_h_digit_h (unused_ps2_h3),
-		.byte_h_digit_l (unused_ps2_h2),
-		.byte_l_digit_h (unused_ps2_h1),
-		.byte_l_digit_l (unused_ps2_h0)
+		.byte_h_digit_h (ps2_h3),
+		.byte_h_digit_l (ps2_h2),
+		.byte_l_digit_h (ps2_h1),
+		.byte_l_digit_l (ps2_h0)
 	);
 
 	wire space_down, space_press, space_release;
@@ -90,10 +90,10 @@ module main #(
 	key_detect keys (
 		.clk            (CLOCK_50),
 		.resetn         (resetn),
-		.HEX3           (unused_key_h3),
-		.HEX2           (unused_key_h2),
-		.HEX1           (unused_key_h1),
-		.HEX0           (unused_key_h0),
+		.HEX3           (ps2_h3),
+		.HEX2           (ps2_h2),
+		.HEX1           (ps2_h1),
+		.HEX0           (ps2_h0),
 		.space_down     (space_down),
 		.space_pressed  (space_press),
 		.space_released (space_release),
@@ -149,6 +149,10 @@ module main #(
 	localparam [8:0] PLAT_FILL_2 = 9'b100_001_010; 
 	localparam integer PLATFORM_SLANT_X = 6;
 
+	localparam [7:0] SPRITE_W = 8'd4;
+	localparam [7:0] SPRITE_H = 8'd8;
+	localparam integer SPRITE_HALF_W = 2;			//SPRITE_W / 2: the sprite's centre column = x + 2
+	localparam integer SPRITE_HALF_H = 4;
 
 	//the sprite's home position: centre column 80, 20 pixels above the bottom of the screen
 	localparam signed [9:0] HOME_X = 10'sd78;
@@ -604,8 +608,6 @@ module main #(
 		.y          (go_y),
 		.color      (go_color),
 		.plot       (go_plot),
-		.hex_tens   (gameOverHEX5),
-		.hex_ones   (gameOverHEX4),
 		.hex_hund   (go_hex_hund),
 		.hex_tens   (go_hex_tens),
 		.hex_ones   (go_hex_ones)
@@ -727,8 +729,8 @@ module main #(
 					end else if (draw_idx == IDX_SPRITE) begin
 						d_x <= sprite_x;
 						d_y <= sprite_y;
-						d_w <= sprite_w;
-						d_h <= sprite_h;
+						d_w <= SPRITE_W;
+						d_h <= SPRITE_H;
 						d_color <= SPRITE_BLUE;
 						d_side_color <= SPRITE_BLUE;
 						draw_is_platform <= 1'b0;
@@ -880,8 +882,8 @@ module main #(
 					end else begin				//erase the sprite
 						d_x <= sprite_x;
 						d_y <= sprite_y;
-						d_w <= sprite_w;
-						d_h <= sprite_h;
+						d_w <= SPRITE_W;
+						d_h <= SPRITE_H;
 						d_color <= WHITE;
 						d_side_color <= WHITE;
 						draw_is_platform <= 1'b0;

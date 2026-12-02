@@ -16,87 +16,87 @@ KEY[0] => comb.IN1
 KEY[1] => ~NO_FANOUT~
 KEY[2] => ~NO_FANOUT~
 KEY[3] => ~NO_FANOUT~
-HEX0[0] <= HEX0[0].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[1] <= HEX0[1].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[2] <= HEX0[2].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[3] <= HEX0[3].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[4] <= HEX0[4].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[5] <= HEX0[5].DB_MAX_OUTPUT_PORT_TYPE
-HEX0[6] <= HEX0[6].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[0] <= HEX1[0].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[1] <= HEX1[1].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[2] <= HEX1[2].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[3] <= HEX1[3].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[4] <= HEX1[4].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[5] <= HEX1[5].DB_MAX_OUTPUT_PORT_TYPE
-HEX1[6] <= HEX1[6].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[0] <= HEX2[0].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[1] <= HEX2[1].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[2] <= HEX2[2].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[3] <= HEX2[3].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[4] <= HEX2[4].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[5] <= HEX2[5].DB_MAX_OUTPUT_PORT_TYPE
-HEX2[6] <= HEX2[6].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[0] <= HEX3[0].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[1] <= HEX3[1].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[2] <= HEX3[2].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[3] <= HEX3[3].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[4] <= HEX3[4].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[5] <= HEX3[5].DB_MAX_OUTPUT_PORT_TYPE
-HEX3[6] <= HEX3[6].DB_MAX_OUTPUT_PORT_TYPE
-HEX4[0] <= GameOver:overScreen.hex_ones
-HEX4[1] <= GameOver:overScreen.hex_ones
-HEX4[2] <= GameOver:overScreen.hex_ones
-HEX4[3] <= GameOver:overScreen.hex_ones
-HEX4[4] <= GameOver:overScreen.hex_ones
-HEX4[5] <= GameOver:overScreen.hex_ones
-HEX4[6] <= GameOver:overScreen.hex_ones
-HEX5[0] <= GameOver:overScreen.hex_tens
-HEX5[1] <= GameOver:overScreen.hex_tens
-HEX5[2] <= GameOver:overScreen.hex_tens
-HEX5[3] <= GameOver:overScreen.hex_tens
-HEX5[4] <= GameOver:overScreen.hex_tens
-HEX5[5] <= GameOver:overScreen.hex_tens
-HEX5[6] <= GameOver:overScreen.hex_tens
-LEDR[0] <= key_detect:keys.space_down
-LEDR[1] <= key_detect:keys.w_down
-LEDR[2] <= key_detect:keys.s_down
-LEDR[3] <= <GND>
-LEDR[4] <= <GND>
-LEDR[5] <= <GND>
-LEDR[6] <= <GND>
-LEDR[7] <= <GND>
-LEDR[8] <= <GND>
-LEDR[9] <= <GND>
-VGA_R[0] <= vga_adapter:VGA.VGA_R
-VGA_R[1] <= vga_adapter:VGA.VGA_R
-VGA_R[2] <= vga_adapter:VGA.VGA_R
-VGA_R[3] <= vga_adapter:VGA.VGA_R
-VGA_R[4] <= vga_adapter:VGA.VGA_R
-VGA_R[5] <= vga_adapter:VGA.VGA_R
-VGA_R[6] <= vga_adapter:VGA.VGA_R
-VGA_R[7] <= vga_adapter:VGA.VGA_R
-VGA_G[0] <= vga_adapter:VGA.VGA_G
-VGA_G[1] <= vga_adapter:VGA.VGA_G
-VGA_G[2] <= vga_adapter:VGA.VGA_G
-VGA_G[3] <= vga_adapter:VGA.VGA_G
-VGA_G[4] <= vga_adapter:VGA.VGA_G
-VGA_G[5] <= vga_adapter:VGA.VGA_G
-VGA_G[6] <= vga_adapter:VGA.VGA_G
-VGA_G[7] <= vga_adapter:VGA.VGA_G
-VGA_B[0] <= vga_adapter:VGA.VGA_B
-VGA_B[1] <= vga_adapter:VGA.VGA_B
-VGA_B[2] <= vga_adapter:VGA.VGA_B
-VGA_B[3] <= vga_adapter:VGA.VGA_B
-VGA_B[4] <= vga_adapter:VGA.VGA_B
-VGA_B[5] <= vga_adapter:VGA.VGA_B
-VGA_B[6] <= vga_adapter:VGA.VGA_B
-VGA_B[7] <= vga_adapter:VGA.VGA_B
-VGA_HS <= vga_adapter:VGA.VGA_HS
-VGA_VS <= vga_adapter:VGA.VGA_VS
-VGA_BLANK_N <= vga_adapter:VGA.VGA_BLANK_N
-VGA_SYNC_N <= vga_adapter:VGA.VGA_SYNC_N
-VGA_CLK <= vga_adapter:VGA.VGA_CLK
+HEX0[0] << hex:hc0.out
+HEX0[1] << hex:hc0.out
+HEX0[2] << hex:hc0.out
+HEX0[3] << hex:hc0.out
+HEX0[4] << hex:hc0.out
+HEX0[5] << hex:hc0.out
+HEX0[6] << hex:hc0.out
+HEX1[0] << hex:hc1.out
+HEX1[1] << hex:hc1.out
+HEX1[2] << hex:hc1.out
+HEX1[3] << hex:hc1.out
+HEX1[4] << hex:hc1.out
+HEX1[5] << hex:hc1.out
+HEX1[6] << hex:hc1.out
+HEX2[0] << hex:hc2.out
+HEX2[1] << hex:hc2.out
+HEX2[2] << hex:hc2.out
+HEX2[3] << hex:hc2.out
+HEX2[4] << hex:hc2.out
+HEX2[5] << hex:hc2.out
+HEX2[6] << hex:hc2.out
+HEX3[0] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[1] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[2] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[3] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[4] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[5] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[6] << HEX3.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[0] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[1] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[2] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[3] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[4] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[5] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX4[6] << HEX4.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[0] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[1] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[2] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[3] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[4] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[5] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+HEX5[6] << HEX5.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[0] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[1] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[2] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[3] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[4] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[5] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[6] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[7] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[8] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[9] << LEDR.DB_MAX_OUTPUT_PORT_TYPE
+VGA_R[0] << vga_adapter:VGA.VGA_R
+VGA_R[1] << vga_adapter:VGA.VGA_R
+VGA_R[2] << vga_adapter:VGA.VGA_R
+VGA_R[3] << vga_adapter:VGA.VGA_R
+VGA_R[4] << vga_adapter:VGA.VGA_R
+VGA_R[5] << vga_adapter:VGA.VGA_R
+VGA_R[6] << vga_adapter:VGA.VGA_R
+VGA_R[7] << vga_adapter:VGA.VGA_R
+VGA_G[0] << vga_adapter:VGA.VGA_G
+VGA_G[1] << vga_adapter:VGA.VGA_G
+VGA_G[2] << vga_adapter:VGA.VGA_G
+VGA_G[3] << vga_adapter:VGA.VGA_G
+VGA_G[4] << vga_adapter:VGA.VGA_G
+VGA_G[5] << vga_adapter:VGA.VGA_G
+VGA_G[6] << vga_adapter:VGA.VGA_G
+VGA_G[7] << vga_adapter:VGA.VGA_G
+VGA_B[0] << vga_adapter:VGA.VGA_B
+VGA_B[1] << vga_adapter:VGA.VGA_B
+VGA_B[2] << vga_adapter:VGA.VGA_B
+VGA_B[3] << vga_adapter:VGA.VGA_B
+VGA_B[4] << vga_adapter:VGA.VGA_B
+VGA_B[5] << vga_adapter:VGA.VGA_B
+VGA_B[6] << vga_adapter:VGA.VGA_B
+VGA_B[7] << vga_adapter:VGA.VGA_B
+VGA_HS << vga_adapter:VGA.VGA_HS
+VGA_VS << vga_adapter:VGA.VGA_VS
+VGA_BLANK_N << vga_adapter:VGA.VGA_BLANK_N
+VGA_SYNC_N << vga_adapter:VGA.VGA_SYNC_N
+VGA_CLK << vga_adapter:VGA.VGA_CLK
 
 
 |main|ps2:ps2_inst
@@ -3266,6 +3266,10 @@ start => state.OUTPUTSELECT
 start => state.OUTPUTSELECT
 start => state.OUTPUTSELECT
 start => state.OUTPUTSELECT
+score_hund[0] => score_hund[0].IN1
+score_hund[1] => score_hund[1].IN1
+score_hund[2] => score_hund[2].IN1
+score_hund[3] => score_hund[3].IN1
 score_tens[0] => score_tens[0].IN1
 score_tens[1] => score_tens[1].IN1
 score_tens[2] => score_tens[2].IN1
@@ -3299,6 +3303,13 @@ color[6] <= color[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 color[7] <= color[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 color[8] <= color[8]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 plot <= plot~reg0.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[0] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[1] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[2] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[3] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[4] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[5] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
+hex_hund[6] <= hex_hund.DB_MAX_OUTPUT_PORT_TYPE
 hex_tens[0] <= hex_tens.DB_MAX_OUTPUT_PORT_TYPE
 hex_tens[1] <= hex_tens.DB_MAX_OUTPUT_PORT_TYPE
 hex_tens[2] <= hex_tens.DB_MAX_OUTPUT_PORT_TYPE
@@ -3313,6 +3324,20 @@ hex_ones[3] <= hex_ones.DB_MAX_OUTPUT_PORT_TYPE
 hex_ones[4] <= hex_ones.DB_MAX_OUTPUT_PORT_TYPE
 hex_ones[5] <= hex_ones.DB_MAX_OUTPUT_PORT_TYPE
 hex_ones[6] <= hex_ones.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|GameOver:overScreen|hex:h_hund
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |main|GameOver:overScreen|hex:h_tens
@@ -3330,6 +3355,90 @@ out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |main|GameOver:overScreen|hex:h_ones
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hs2
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hs1
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hs0
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hc2
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hc1
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|hex:hc0
 in[0] => Decoder0.IN3
 in[1] => Decoder0.IN2
 in[2] => Decoder0.IN1

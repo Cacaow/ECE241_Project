@@ -1,10 +1,3 @@
-// shift = floor(row * SLANT / h)  for row < h  (so shift is 0 .. SLANT-1), and 0 when h == 0.
-//
-// This replaces the expression "(row * SLANT) / h" in main.v and draw_platform.v. Dividing by a signal is
-// a big, slow circuit in an FPGA (and with an 'integer' parameter in the expression it is even built 32 bits
-// wide). Because the answer is always a small number, it is the same as counting how many of
-// h, 2h, 3h, ... (SLANT-1)h fit into row*SLANT, which is a handful of comparators.
-// (Checked against the real division for every SLANT 2..9, h 1..255 and row 0..h-1: identical.)
 module slant_shift #(
 	parameter integer SLANT = 6
 ) (

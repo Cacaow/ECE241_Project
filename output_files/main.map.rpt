@@ -1,5 +1,5 @@
 Analysis & Synthesis report for main
-Tue Dec 01 12:16:38 2026
+Tue Dec 01 22:33:23 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -39,26 +39,33 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
  31. Parameter Settings for User Entity Instance: lfsr_fib_16:rng
  32. Parameter Settings for User Entity Instance: draw_platform:platform_inst
  33. Parameter Settings for User Entity Instance: draw_platform:platform_inst|slant_shift:top_slant
- 34. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1
- 35. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
- 36. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
- 37. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod3
- 38. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div2
- 39. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div3
- 40. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod2
- 41. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div0
- 42. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div1
- 43. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod0
- 44. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod1
- 45. altsyncram Parameter Settings by Entity Instance
- 46. altpll Parameter Settings by Entity Instance
- 47. Port Connectivity Checks: "draw_sprite:sprite_inst"
- 48. Port Connectivity Checks: "jump_calc:arrow_calc"
- 49. Port Connectivity Checks: "key_detect:keys"
- 50. Post-Synthesis Netlist Statistics for Top Partition
- 51. Elapsed Time Per Partition
- 52. Analysis & Synthesis Messages
- 53. Analysis & Synthesis Suppressed Messages
+ 34. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod5
+ 35. Parameter Settings for Inferred Entity Instance: lpm_divide:Div3
+ 36. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod4
+ 37. Parameter Settings for Inferred Entity Instance: lpm_divide:Div2
+ 38. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod3
+ 39. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2
+ 40. Parameter Settings for Inferred Entity Instance: lpm_divide:Div1
+ 41. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1
+ 42. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 43. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 44. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod3
+ 45. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div2
+ 46. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div3
+ 47. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod2
+ 48. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div0
+ 49. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Div1
+ 50. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod0
+ 51. Parameter Settings for Inferred Entity Instance: draw_hud:hud_inst|lpm_divide:Mod1
+ 52. altsyncram Parameter Settings by Entity Instance
+ 53. altpll Parameter Settings by Entity Instance
+ 54. Port Connectivity Checks: "draw_sprite:sprite_inst"
+ 55. Port Connectivity Checks: "jump_calc:arrow_calc"
+ 56. Port Connectivity Checks: "key_detect:keys"
+ 57. Post-Synthesis Netlist Statistics for Top Partition
+ 58. Elapsed Time Per Partition
+ 59. Analysis & Synthesis Messages
+ 60. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -84,7 +91,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                  ;
 +---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Tue Dec 01 12:16:38 2026       ;
+; Analysis & Synthesis Status     ; Successful - Tue Dec 01 22:33:23 2026       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; main                                        ;
 ; Top-level Entity Name           ; main                                        ;
@@ -259,17 +266,17 @@ refer to the applicable agreement for further details.
 ; lpm_divide.tdf                   ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_divide.tdf           ;         ;
 ; abs_divider.inc                  ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/abs_divider.inc          ;         ;
 ; sign_div_unsign.inc              ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/sign_div_unsign.inc      ;         ;
+; db/lpm_divide_i3m.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_i3m.tdf      ;         ;
+; db/sign_div_unsign_llh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_llh.tdf ;         ;
+; db/alt_u_div_gve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_gve.tdf       ;         ;
+; db/lpm_divide_fbm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_fbm.tdf      ;         ;
+; db/lpm_divide_ibm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_ibm.tdf      ;         ;
+; db/sign_div_unsign_olh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_olh.tdf ;         ;
+; db/alt_u_div_mve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_mve.tdf       ;         ;
 ; db/lpm_divide_h3m.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_h3m.tdf      ;         ;
 ; db/sign_div_unsign_klh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_klh.tdf ;         ;
 ; db/alt_u_div_eve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_eve.tdf       ;         ;
 ; db/lpm_divide_ebm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_ebm.tdf      ;         ;
-; db/lpm_divide_i3m.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_i3m.tdf      ;         ;
-; db/sign_div_unsign_llh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_llh.tdf ;         ;
-; db/alt_u_div_gve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_gve.tdf       ;         ;
-; db/lpm_divide_ibm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_ibm.tdf      ;         ;
-; db/sign_div_unsign_olh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_olh.tdf ;         ;
-; db/alt_u_div_mve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_mve.tdf       ;         ;
-; db/lpm_divide_fbm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_fbm.tdf      ;         ;
 ; db/lpm_divide_hbm.tdf            ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_hbm.tdf      ;         ;
 ; db/sign_div_unsign_nlh.tdf       ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_nlh.tdf ;         ;
 ; db/alt_u_div_kve.tdf             ; yes             ; Auto-Generated Megafunction            ; C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_kve.tdf       ;         ;
@@ -281,14 +288,14 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 1840           ;
+; Estimate of Logic utilization (ALMs needed) ; 2086           ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 3193           ;
-;     -- 7 input functions                    ; 18             ;
-;     -- 6 input functions                    ; 434            ;
-;     -- 5 input functions                    ; 458            ;
-;     -- 4 input functions                    ; 414            ;
-;     -- <=3 input functions                  ; 1869           ;
+; Combinational ALUT usage for logic          ; 3682           ;
+;     -- 7 input functions                    ; 17             ;
+;     -- 6 input functions                    ; 439            ;
+;     -- 5 input functions                    ; 494            ;
+;     -- 4 input functions                    ; 453            ;
+;     -- <=3 input functions                  ; 2279           ;
 ;                                             ;                ;
 ; Dedicated logic registers                   ; 953            ;
 ;                                             ;                ;
@@ -303,8 +310,8 @@ refer to the applicable agreement for further details.
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
 ; Maximum fan-out                             ; 951            ;
-; Total fan-out                               ; 15826          ;
-; Average fan-out                             ; 3.61           ;
+; Total fan-out                               ; 17214          ;
+; Average fan-out                             ; 3.54           ;
 +---------------------------------------------+----------------+
 
 
@@ -313,10 +320,8 @@ refer to the applicable agreement for further details.
 +---------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
 ; Compilation Hierarchy Node                              ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                     ; Entity Name            ; Library Name ;
 +---------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
-; |main                                                   ; 3193 (1294)         ; 953 (429)                 ; 172800            ; 8          ; 98   ; 0            ; |main                                                                                                                   ; main                   ; work         ;
-;    |GameOver:overScreen|                                ; 141 (113)           ; 76 (76)                   ; 0                 ; 0          ; 0    ; 0            ; |main|GameOver:overScreen                                                                                               ; GameOver               ; work         ;
-;       |hex:h_ones|                                      ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|GameOver:overScreen|hex:h_ones                                                                                    ; hex                    ; work         ;
-;       |hex:h_tens|                                      ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|GameOver:overScreen|hex:h_tens                                                                                    ; hex                    ; work         ;
+; |main                                                   ; 3682 (1298)         ; 953 (429)                 ; 172800            ; 8          ; 98   ; 0            ; |main                                                                                                                   ; main                   ; work         ;
+;    |GameOver:overScreen|                                ; 113 (113)           ; 76 (76)                   ; 0                 ; 0          ; 0    ; 0            ; |main|GameOver:overScreen                                                                                               ; GameOver               ; work         ;
 ;    |draw_charge_bar:bar_inst|                           ; 67 (67)             ; 44 (44)                   ; 0                 ; 0          ; 0    ; 0            ; |main|draw_charge_bar:bar_inst                                                                                          ; draw_charge_bar        ; work         ;
 ;    |draw_hud:hud_inst|                                  ; 682 (113)           ; 51 (51)                   ; 0                 ; 0          ; 0    ; 0            ; |main|draw_hud:hud_inst                                                                                                 ; draw_hud               ; work         ;
 ;       |lpm_divide:Div0|                                 ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|draw_hud:hud_inst|lpm_divide:Div0                                                                                 ; lpm_divide             ; work         ;
@@ -351,25 +356,59 @@ refer to the applicable agreement for further details.
 ;          |lpm_divide_i3m:auto_generated|                ; 80 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|draw_hud:hud_inst|lpm_divide:Mod3|lpm_divide_i3m:auto_generated                                                   ; lpm_divide_i3m         ; work         ;
 ;             |sign_div_unsign_llh:divider|               ; 80 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|draw_hud:hud_inst|lpm_divide:Mod3|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider                       ; sign_div_unsign_llh    ; work         ;
 ;                |alt_u_div_gve:divider|                  ; 80 (80)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|draw_hud:hud_inst|lpm_divide:Mod3|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider ; alt_u_div_gve          ; work         ;
-;    |draw_platform:platform_inst|                        ; 238 (191)           ; 100 (100)                 ; 0                 ; 0          ; 0    ; 0            ; |main|draw_platform:platform_inst                                                                                       ; draw_platform          ; work         ;
+;    |draw_platform:platform_inst|                        ; 239 (192)           ; 100 (100)                 ; 0                 ; 0          ; 0    ; 0            ; |main|draw_platform:platform_inst                                                                                       ; draw_platform          ; work         ;
 ;       |slant_shift:top_slant|                           ; 47 (47)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|draw_platform:platform_inst|slant_shift:top_slant                                                                 ; slant_shift            ; work         ;
 ;    |draw_sprite:sprite_inst|                            ; 58 (58)             ; 74 (74)                   ; 0                 ; 0          ; 0    ; 0            ; |main|draw_sprite:sprite_inst                                                                                           ; draw_sprite            ; work         ;
-;    |jump_calc:arrow_calc|                               ; 108 (108)           ; 18 (18)                   ; 0                 ; 2          ; 0    ; 0            ; |main|jump_calc:arrow_calc                                                                                              ; jump_calc              ; work         ;
+;    |hex:hc0|                                            ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hc0                                                                                                           ; hex                    ; work         ;
+;    |hex:hc1|                                            ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hc1                                                                                                           ; hex                    ; work         ;
+;    |hex:hc2|                                            ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hc2                                                                                                           ; hex                    ; work         ;
+;    |hex:hs0|                                            ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hs0                                                                                                           ; hex                    ; work         ;
+;    |hex:hs1|                                            ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hs1                                                                                                           ; hex                    ; work         ;
+;    |hex:hs2|                                            ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|hex:hs2                                                                                                           ; hex                    ; work         ;
+;    |jump_calc:arrow_calc|                               ; 125 (125)           ; 18 (18)                   ; 0                 ; 2          ; 0    ; 0            ; |main|jump_calc:arrow_calc                                                                                              ; jump_calc              ; work         ;
 ;    |jump_calc:calc|                                     ; 98 (98)             ; 21 (21)                   ; 0                 ; 2          ; 0    ; 0            ; |main|jump_calc:calc                                                                                                    ; jump_calc              ; work         ;
-;    |key_detect:keys|                                    ; 34 (34)             ; 36 (36)                   ; 0                 ; 0          ; 0    ; 0            ; |main|key_detect:keys                                                                                                   ; key_detect             ; work         ;
+;    |key_detect:keys|                                    ; 30 (30)             ; 36 (36)                   ; 0                 ; 0          ; 0    ; 0            ; |main|key_detect:keys                                                                                                   ; key_detect             ; work         ;
 ;    |lfsr_fib_16:rng|                                    ; 15 (15)             ; 16 (16)                   ; 0                 ; 0          ; 0    ; 0            ; |main|lfsr_fib_16:rng                                                                                                   ; lfsr_fib_16            ; work         ;
-;    |lpm_divide:Div0|                                    ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0                                                                                                   ; lpm_divide             ; work         ;
-;       |lpm_divide_ebm:auto_generated|                   ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_ebm:auto_generated                                                                     ; lpm_divide_ebm         ; work         ;
-;          |sign_div_unsign_klh:divider|                  ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
-;             |alt_u_div_eve:divider|                     ; 71 (71)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
-;    |lpm_divide:Mod0|                                    ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0                                                                                                   ; lpm_divide             ; work         ;
-;       |lpm_divide_h3m:auto_generated|                   ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated                                                                     ; lpm_divide_h3m         ; work         ;
-;          |sign_div_unsign_klh:divider|                  ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
-;             |alt_u_div_eve:divider|                     ; 60 (60)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
-;    |lpm_divide:Mod1|                                    ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1                                                                                                   ; lpm_divide             ; work         ;
-;       |lpm_divide_h3m:auto_generated|                   ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated                                                                     ; lpm_divide_h3m         ; work         ;
-;          |sign_div_unsign_klh:divider|                  ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
-;             |alt_u_div_eve:divider|                     ; 75 (75)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
+;    |lpm_divide:Div0|                                    ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_hbm:auto_generated|                   ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_hbm:auto_generated                                                                     ; lpm_divide_hbm         ; work         ;
+;          |sign_div_unsign_nlh:divider|                  ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_hbm:auto_generated|sign_div_unsign_nlh:divider                                         ; sign_div_unsign_nlh    ; work         ;
+;             |alt_u_div_kve:divider|                     ; 60 (60)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div0|lpm_divide_hbm:auto_generated|sign_div_unsign_nlh:divider|alt_u_div_kve:divider                   ; alt_u_div_kve          ; work         ;
+;    |lpm_divide:Div1|                                    ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div1                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_ebm:auto_generated|                   ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div1|lpm_divide_ebm:auto_generated                                                                     ; lpm_divide_ebm         ; work         ;
+;          |sign_div_unsign_klh:divider|                  ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div1|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
+;             |alt_u_div_eve:divider|                     ; 71 (71)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div1|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
+;    |lpm_divide:Div2|                                    ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div2                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_ibm:auto_generated|                   ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div2|lpm_divide_ibm:auto_generated                                                                     ; lpm_divide_ibm         ; work         ;
+;          |sign_div_unsign_olh:divider|                  ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div2|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider                                         ; sign_div_unsign_olh    ; work         ;
+;             |alt_u_div_mve:divider|                     ; 78 (78)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div2|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider                   ; alt_u_div_mve          ; work         ;
+;    |lpm_divide:Div3|                                    ; 80 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div3                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_fbm:auto_generated|                   ; 80 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div3|lpm_divide_fbm:auto_generated                                                                     ; lpm_divide_fbm         ; work         ;
+;          |sign_div_unsign_llh:divider|                  ; 80 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div3|lpm_divide_fbm:auto_generated|sign_div_unsign_llh:divider                                         ; sign_div_unsign_llh    ; work         ;
+;             |alt_u_div_gve:divider|                     ; 80 (80)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Div3|lpm_divide_fbm:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider                   ; alt_u_div_gve          ; work         ;
+;    |lpm_divide:Mod0|                                    ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_h3m:auto_generated|                   ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated                                                                     ; lpm_divide_h3m         ; work         ;
+;          |sign_div_unsign_klh:divider|                  ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
+;             |alt_u_div_eve:divider|                     ; 27 (27)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
+;    |lpm_divide:Mod1|                                    ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_h3m:auto_generated|                   ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated                                                                     ; lpm_divide_h3m         ; work         ;
+;          |sign_div_unsign_klh:divider|                  ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
+;             |alt_u_div_eve:divider|                     ; 60 (60)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
+;    |lpm_divide:Mod2|                                    ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod2                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_h3m:auto_generated|                   ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod2|lpm_divide_h3m:auto_generated                                                                     ; lpm_divide_h3m         ; work         ;
+;          |sign_div_unsign_klh:divider|                  ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod2|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                         ; sign_div_unsign_klh    ; work         ;
+;             |alt_u_div_eve:divider|                     ; 75 (75)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod2|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider                   ; alt_u_div_eve          ; work         ;
+;    |lpm_divide:Mod3|                                    ; 38 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod3                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_i3m:auto_generated|                   ; 38 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod3|lpm_divide_i3m:auto_generated                                                                     ; lpm_divide_i3m         ; work         ;
+;          |sign_div_unsign_llh:divider|                  ; 38 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod3|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider                                         ; sign_div_unsign_llh    ; work         ;
+;             |alt_u_div_gve:divider|                     ; 38 (38)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod3|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider                   ; alt_u_div_gve          ; work         ;
+;    |lpm_divide:Mod4|                                    ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod4                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_i3m:auto_generated|                   ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod4|lpm_divide_i3m:auto_generated                                                                     ; lpm_divide_i3m         ; work         ;
+;          |sign_div_unsign_llh:divider|                  ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod4|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider                                         ; sign_div_unsign_llh    ; work         ;
+;             |alt_u_div_gve:divider|                     ; 71 (71)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod4|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider                   ; alt_u_div_gve          ; work         ;
+;    |lpm_divide:Mod5|                                    ; 83 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod5                                                                                                   ; lpm_divide             ; work         ;
+;       |lpm_divide_i3m:auto_generated|                   ; 83 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod5|lpm_divide_i3m:auto_generated                                                                     ; lpm_divide_i3m         ; work         ;
+;          |sign_div_unsign_llh:divider|                  ; 83 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod5|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider                                         ; sign_div_unsign_llh    ; work         ;
+;             |alt_u_div_gve:divider|                     ; 83 (83)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|lpm_divide:Mod5|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider                   ; alt_u_div_gve          ; work         ;
 ;    |ps2:ps2_inst|                                       ; 99 (67)             ; 58 (52)                   ; 0                 ; 0          ; 0    ; 0            ; |main|ps2:ps2_inst                                                                                                      ; ps2                    ; work         ;
 ;       |deb:deb_inst|                                    ; 4 (4)               ; 6 (6)                     ; 0                 ; 0          ; 0    ; 0            ; |main|ps2:ps2_inst|deb:deb_inst                                                                                         ; deb                    ; work         ;
 ;       |hex:hex_inst_1|                                  ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|ps2:ps2_inst|hex:hex_inst_1                                                                                       ; hex                    ; work         ;
@@ -628,11 +667,11 @@ Encoding Type:  One-Hot
 +----------------------------------------+---------+
 ; Inverted Register                      ; Fan out ;
 +----------------------------------------+---------+
-; ps2:ps2_inst|parity_reg                ; 3       ;
 ; angle[6]                               ; 6       ;
 ; angle[1]                               ; 6       ;
 ; angle[3]                               ; 6       ;
 ; angle[4]                               ; 6       ;
+; ps2:ps2_inst|parity_reg                ; 3       ;
 ; Total number of inverted registers = 5 ;         ;
 +----------------------------------------+---------+
 
@@ -643,96 +682,97 @@ Encoding Type:  One-Hot
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                              ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------------------------------+
 ; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |main|GameOver:overScreen|blink_state[1]                                                                ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |main|vga_adapter:VGA|vga_controller:controller|yCounter[0]                                             ;
-; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |main|clr_y[2]                                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |main|vga_adapter:VGA|vga_controller:controller|yCounter[8]                                             ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |main|clr_y[4]                                                                                          ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |main|plat_h[1][5]                                                                                      ;
 ; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |main|plat_color[0][2]                                                                                  ;
-; 3:1                ; 26 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |main|plat_fill_color[0][5]                                                                             ;
-; 3:1                ; 54 bits   ; 108 LEs       ; 0 LEs                ; 108 LEs                ; Yes        ; |main|draw_platform:platform_inst|rh[4]                                                                 ;
-; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |main|draw_hud:hud_inst|multiplier_copy[6]                                                              ;
+; 3:1                ; 26 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |main|plat_h[1][2]                                                                                      ;
+; 3:1                ; 54 bits   ; 108 LEs       ; 0 LEs                ; 108 LEs                ; Yes        ; |main|draw_platform:platform_inst|rw[0]                                                                 ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |main|draw_hud:hud_inst|score_copy[4]                                                                   ;
 ; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |main|draw_charge_bar:bar_inst|lvl[6]                                                                   ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|arrow_angle[1]                                                                                    ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |main|arrow_angle[2]                                                                                    ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|fly_ang[6]                                                                                        ;
-; 3:1                ; 36 bits   ; 72 LEs        ; 0 LEs                ; 72 LEs                 ; Yes        ; |main|fly_y0[7]                                                                                         ;
-; 3:1                ; 24 bits   ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|color[5]                                                                  ;
-; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_platform:platform_inst|x[3]                                                                  ;
-; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_hud:hud_inst|y[4]                                                                            ;
-; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_charge_bar:bar_inst|x[3]                                                                     ;
-; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|ps2:ps2_inst|idle_cnt[3]                                                                          ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|move_angle[4]                                                                                     ;
-; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|move_dist[3]                                                                                      ;
-; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|GameOver:overScreen|y[6]                                                                          ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|clr_x[4]                                                                                          ;
-; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |main|ps2:ps2_inst|cnt_reg[0]                                                                           ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |main|score_value[8]                                                                                    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|arrow_angle[4]                                                                                    ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |main|arrow_angle[5]                                                                                    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|fly_ang[3]                                                                                        ;
+; 3:1                ; 36 bits   ; 72 LEs        ; 0 LEs                ; 72 LEs                 ; Yes        ; |main|fly_x0[3]                                                                                         ;
+; 3:1                ; 24 bits   ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|color[6]                                                                  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_platform:platform_inst|y[5]                                                                  ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_hud:hud_inst|x[4]                                                                            ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|draw_charge_bar:bar_inst|y[4]                                                                     ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |main|move_angle[1]                                                                                     ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|move_dist[0]                                                                                      ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|ps2:ps2_inst|idle_cnt[1]                                                                          ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |main|GameOver:overScreen|x[2]                                                                          ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|clr_x[6]                                                                                          ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |main|score_value[6]                                                                                    ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |main|draw_charge_bar:bar_inst|color[2]                                                                 ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|dy[1]                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_platform:platform_inst|row[3]                                                                ;
-; 4:1                ; 12 bits   ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |main|draw_platform:platform_inst|cur_y[7]                                                              ;
-; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |main|draw_hud:hud_inst|py[2]                                                                           ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_charge_bar:bar_inst|py[5]                                                                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|dy[2]                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_platform:platform_inst|row[0]                                                                ;
+; 4:1                ; 12 bits   ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |main|draw_platform:platform_inst|cur_y[1]                                                              ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |main|draw_hud:hud_inst|py[3]                                                                           ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |main|draw_charge_bar:bar_inst|py[1]                                                                    ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |main|ps2:ps2_inst|cnt_reg[3]                                                                           ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |main|plat_fill_color[2][5]                                                                             ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |main|plat_color[2][7]                                                                                  ;
-; 5:1                ; 10 bits   ; 30 LEs        ; 10 LEs               ; 20 LEs                 ; Yes        ; |main|hold_count[4]                                                                                     ;
-; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |main|ps2:ps2_inst|data_reg[14]                                                                         ;
-; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |main|ps2:ps2_inst|data_reg[8]                                                                          ;
-; 5:1                ; 8 bits    ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|dx[7]                                                                     ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; Yes        ; |main|draw_hud:hud_inst|px[4]                                                                           ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |main|plat_color[2][3]                                                                                  ;
+; 5:1                ; 10 bits   ; 30 LEs        ; 10 LEs               ; 20 LEs                 ; Yes        ; |main|hold_count[7]                                                                                     ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |main|draw_sprite:sprite_inst|dx[0]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; Yes        ; |main|draw_hud:hud_inst|px[6]                                                                           ;
 ; 5:1                ; 8 bits    ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |main|draw_charge_bar:bar_inst|px[0]                                                                    ;
 ; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |main|draw_platform:platform_inst|color[8]                                                              ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |main|draw_platform:platform_inst|color[5]                                                              ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |main|draw_platform:platform_inst|color[3]                                                              ;
 ; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |main|draw_platform:platform_inst|color[0]                                                              ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |main|ps2:ps2_inst|data_reg[15]                                                                         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |main|ps2:ps2_inst|data_reg[8]                                                                          ;
 ; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |main|plat_y[1][2]                                                                                      ;
-; 5:1                ; 36 bits   ; 108 LEs       ; 0 LEs                ; 108 LEs                ; Yes        ; |main|plat_y[1][9]                                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |main|bar_drawn[6]                                                                                      ;
-; 6:1                ; 6 bits    ; 24 LEs        ; 18 LEs               ; 6 LEs                  ; Yes        ; |main|angle[2]                                                                                          ;
+; 5:1                ; 36 bits   ; 108 LEs       ; 0 LEs                ; 108 LEs                ; Yes        ; |main|plat_x[1][9]                                                                                      ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |main|bar_drawn[3]                                                                                      ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 18 LEs               ; 6 LEs                  ; Yes        ; |main|angle[9]                                                                                          ;
 ; 6:1                ; 9 bits    ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |main|combo_multiplier[9]                                                                               ;
-; 6:1                ; 12 bits   ; 48 LEs        ; 24 LEs               ; 24 LEs                 ; Yes        ; |main|draw_platform:platform_inst|cur_x[8]                                                              ;
-; 6:1                ; 26 bits   ; 104 LEs       ; 0 LEs                ; 104 LEs                ; Yes        ; |main|wait_count[8]                                                                                     ;
+; 6:1                ; 12 bits   ; 48 LEs        ; 24 LEs               ; 24 LEs                 ; Yes        ; |main|draw_platform:platform_inst|cur_x[4]                                                              ;
+; 6:1                ; 26 bits   ; 104 LEs       ; 0 LEs                ; 104 LEs                ; Yes        ; |main|wait_count[14]                                                                                    ;
 ; 6:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |main|fly_k[1]                                                                                          ;
-; 6:1                ; 8 bits    ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|GameOver:overScreen|cx[0]                                                                         ;
-; 6:1                ; 8 bits    ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|GameOver:overScreen|tx[2]                                                                         ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|GameOver:overScreen|cx[5]                                                                         ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |main|GameOver:overScreen|tx[6]                                                                         ;
 ; 6:1                ; 7 bits    ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; Yes        ; |main|GameOver:overScreen|cy[4]                                                                         ;
-; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |main|GameOver:overScreen|ty[2]                                                                         ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |main|GameOver:overScreen|ty[4]                                                                         ;
 ; 7:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |main|sprite_x[1]                                                                                       ;
-; 7:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |main|sprite_x[7]                                                                                       ;
-; 7:1                ; 7 bits    ; 28 LEs        ; 7 LEs                ; 21 LEs                 ; Yes        ; |main|plat_x[2][2]                                                                                      ;
-; 7:1                ; 13 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |main|plat_x[2][4]                                                                                      ;
-; 8:1                ; 3 bits    ; 15 LEs        ; 6 LEs                ; 9 LEs                  ; Yes        ; |main|fall_v[1]                                                                                         ;
+; 7:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |main|sprite_x[9]                                                                                       ;
+; 7:1                ; 7 bits    ; 28 LEs        ; 7 LEs                ; 21 LEs                 ; Yes        ; |main|plat_y[2][2]                                                                                      ;
+; 7:1                ; 13 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |main|plat_y[2][5]                                                                                      ;
+; 8:1                ; 3 bits    ; 15 LEs        ; 6 LEs                ; 9 LEs                  ; Yes        ; |main|fall_v[3]                                                                                         ;
 ; 9:1                ; 4 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |main|arrow_idx[1]                                                                                      ;
-; 9:1                ; 4 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |main|sprite_y[4]                                                                                       ;
-; 9:1                ; 6 bits    ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; Yes        ; |main|sprite_y[5]                                                                                       ;
-; 12:1               ; 4 bits    ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |main|d_h[7]                                                                                            ;
-; 12:1               ; 12 bits   ; 96 LEs        ; 36 LEs               ; 60 LEs                 ; Yes        ; |main|d_w[3]                                                                                            ;
-; 12:1               ; 7 bits    ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |main|d_side_color[0]                                                                                   ;
-; 14:1               ; 2 bits    ; 18 LEs        ; 10 LEs               ; 8 LEs                  ; Yes        ; |main|d_color[2]                                                                                        ;
-; 14:1               ; 5 bits    ; 45 LEs        ; 25 LEs               ; 20 LEs                 ; Yes        ; |main|d_color[0]                                                                                        ;
+; 9:1                ; 4 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |main|sprite_y[3]                                                                                       ;
+; 9:1                ; 6 bits    ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; Yes        ; |main|sprite_y[0]                                                                                       ;
+; 12:1               ; 4 bits    ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |main|d_h[6]                                                                                            ;
+; 12:1               ; 12 bits   ; 96 LEs        ; 36 LEs               ; 60 LEs                 ; Yes        ; |main|d_w[4]                                                                                            ;
+; 12:1               ; 7 bits    ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |main|d_side_color[5]                                                                                   ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 10 LEs               ; 8 LEs                  ; Yes        ; |main|d_color[5]                                                                                        ;
+; 14:1               ; 5 bits    ; 45 LEs        ; 25 LEs               ; 20 LEs                 ; Yes        ; |main|d_color[4]                                                                                        ;
 ; 14:1               ; 2 bits    ; 18 LEs        ; 8 LEs                ; 10 LEs                 ; Yes        ; |main|draw_is_platform                                                                                  ;
-; 16:1               ; 3 bits    ; 30 LEs        ; 12 LEs               ; 18 LEs                 ; Yes        ; |main|d_y[8]                                                                                            ;
-; 16:1               ; 17 bits   ; 170 LEs       ; 68 LEs               ; 102 LEs                ; Yes        ; |main|d_y[4]                                                                                            ;
-; 26:1               ; 3 bits    ; 51 LEs        ; 18 LEs               ; 33 LEs                 ; Yes        ; |main|draw_idx[1]                                                                                       ;
-; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; Yes        ; |main|angle[6]                                                                                          ;
-; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |main|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_svm1:auto_generated|mux_ofb:mux3|result_node[0] ;
+; 16:1               ; 3 bits    ; 30 LEs        ; 12 LEs               ; 18 LEs                 ; Yes        ; |main|d_y[9]                                                                                            ;
+; 16:1               ; 17 bits   ; 170 LEs       ; 68 LEs               ; 102 LEs                ; Yes        ; |main|d_y[3]                                                                                            ;
+; 26:1               ; 3 bits    ; 51 LEs        ; 18 LEs               ; 33 LEs                 ; Yes        ; |main|draw_idx[2]                                                                                       ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; Yes        ; |main|angle[1]                                                                                          ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 21 LEs               ; 21 LEs                 ; No         ; |main|HEX4                                                                                              ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |main|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_svm1:auto_generated|mux_ofb:mux3|result_node[3] ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |main|Mux64                                                                                             ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |main|Mux66                                                                                             ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |main|Mux10                                                                                             ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |main|Mux12                                                                                             ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |main|Mux67                                                                                             ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |main|Mux2                                                                                              ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |main|Mux14                                                                                             ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |main|slant_shift:p1_slant|shift[2]                                                                     ;
 ; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |main|Add57                                                                                             ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |main|slant_shift:p2_slant|shift[0]                                                                     ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |main|draw_platform:platform_inst|slant_shift:top_slant|shift[0]                                        ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |main|draw_hud:hud_inst|character[6]                                                                    ;
-; 4:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |main|award_points[10]                                                                                  ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |main|draw_platform:platform_inst|shade_amount[1]                                                       ;
-; 5:1                ; 8 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |main|pt_angle[6]                                                                                       ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |main|draw_platform:platform_inst|slant_shift:top_slant|shift[2]                                        ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |main|draw_hud:hud_inst|character[5]                                                                    ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |main|award_points[4]                                                                                   ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |main|draw_platform:platform_inst|shade_amount[3]                                                       ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |main|pt_angle[7]                                                                                       ;
 ; 6:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |main|colour[8]                                                                                         ;
-; 6:1                ; 7 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |main|colour[4]                                                                                         ;
-; 6:1                ; 14 bits   ; 56 LEs        ; 56 LEs               ; 0 LEs                  ; No         ; |main|scr_x[3]                                                                                          ;
+; 6:1                ; 7 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |main|colour[3]                                                                                         ;
+; 6:1                ; 14 bits   ; 56 LEs        ; 56 LEs               ; 0 LEs                  ; No         ; |main|scr_x[4]                                                                                          ;
 ; 7:1                ; 3 bits    ; 12 LEs        ; 9 LEs                ; 3 LEs                  ; No         ; |main|arrow_after                                                                                       ;
 ; 8:1                ; 4 bits    ; 20 LEs        ; 12 LEs               ; 8 LEs                  ; No         ; |main|GameOver:overScreen|state                                                                         ;
 ; 8:1                ; 2 bits    ; 10 LEs        ; 6 LEs                ; 4 LEs                  ; No         ; |main|arrow_phase                                                                                       ;
-; 35:1               ; 4 bits    ; 92 LEs        ; 72 LEs               ; 20 LEs                 ; No         ; |main|draw_hud:hud_inst|character[0]                                                                    ;
+; 35:1               ; 4 bits    ; 92 LEs        ; 72 LEs               ; 20 LEs                 ; No         ; |main|draw_hud:hud_inst|character[1]                                                                    ;
 ; 24:1               ; 4 bits    ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; No         ; |main|state                                                                                             ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------------------------------+
 
@@ -1334,6 +1374,167 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 
 +------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod5 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 11             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_i3m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div3 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 11             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_fbm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod4 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 11             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_i3m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 11             ; Untyped                ;
+; LPM_WIDTHD             ; 7              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_ibm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod3 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 11             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_i3m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_h3m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_ebm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
 ; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1 ;
 +------------------------+----------------+------------------------+
 ; Parameter Name         ; Value          ; Type                   ;
@@ -1362,13 +1563,13 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Parameter Name         ; Value          ; Type                   ;
 +------------------------+----------------+------------------------+
 ; LPM_WIDTHN             ; 10             ; Untyped                ;
-; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_WIDTHD             ; 7              ; Untyped                ;
 ; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
 ; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
 ; LPM_PIPELINE           ; 0              ; Untyped                ;
 ; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
 ; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
-; CBXI_PARAMETER         ; lpm_divide_ebm ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_hbm ; Untyped                ;
 ; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
 ; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
 ; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
@@ -1669,27 +1870,27 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;     SCLR SLD          ; 1                           ;
 ;     SLD               ; 2                           ;
 ;     plain             ; 133                         ;
-; arriav_lcell_comb     ; 3198                        ;
-;     arith             ; 1273                        ;
-;         0 data inputs ; 130                         ;
-;         1 data inputs ; 567                         ;
-;         2 data inputs ; 150                         ;
-;         3 data inputs ; 201                         ;
-;         4 data inputs ; 110                         ;
+; arriav_lcell_comb     ; 3686                        ;
+;     arith             ; 1513                        ;
+;         0 data inputs ; 192                         ;
+;         1 data inputs ; 596                         ;
+;         2 data inputs ; 169                         ;
+;         3 data inputs ; 296                         ;
+;         4 data inputs ; 145                         ;
 ;         5 data inputs ; 115                         ;
-;     extend            ; 18                          ;
-;         7 data inputs ; 18                          ;
-;     normal            ; 1769                        ;
+;     extend            ; 17                          ;
+;         7 data inputs ; 17                          ;
+;     normal            ; 1977                        ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 18                          ;
-;         2 data inputs ; 287                         ;
-;         3 data inputs ; 381                         ;
-;         4 data inputs ; 304                         ;
-;         5 data inputs ; 343                         ;
-;         6 data inputs ; 434                         ;
-;     shared            ; 138                         ;
-;         0 data inputs ; 20                          ;
-;         1 data inputs ; 64                          ;
+;         1 data inputs ; 13                          ;
+;         2 data inputs ; 378                         ;
+;         3 data inputs ; 458                         ;
+;         4 data inputs ; 308                         ;
+;         5 data inputs ; 379                         ;
+;         6 data inputs ; 439                         ;
+;     shared            ; 179                         ;
+;         0 data inputs ; 33                          ;
+;         1 data inputs ; 92                          ;
 ;         2 data inputs ; 53                          ;
 ;         3 data inputs ; 1                           ;
 ; arriav_mac            ; 8                           ;
@@ -1698,7 +1899,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; stratixv_ram_block    ; 27                          ;
 ;                       ;                             ;
 ; Max LUT depth         ; 23.40                       ;
-; Average LUT depth     ; 9.23                        ;
+; Average LUT depth     ; 9.76                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1707,7 +1908,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:10     ;
+; Top            ; 00:00:11     ;
 +----------------+--------------+
 
 
@@ -1717,14 +1918,14 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Tue Dec 01 12:16:13 2026
+    Info: Processing started: Tue Dec 01 22:32:57 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off main -c main
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 16 of the 24 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file top.v
     Info (12023): Found entity 1: top File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/top.v Line: 7
 Info (12021): Found 1 design units, including 1 entities, in source file slant_shift.v
-    Info (12023): Found entity 1: slant_shift File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 8
+    Info (12023): Found entity 1: slant_shift File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file lfsr_fib_16.v
     Info (12023): Found entity 1: lfsr_fib_16 File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/lfsr_fib_16.v Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file draw_platform.v
@@ -1762,26 +1963,32 @@ Warning (10236): Verilog HDL Implicit Net warning at key_detect.v(26): created i
 Warning (10236): Verilog HDL Implicit Net warning at key_detect.v(27): created implicit net for "new_w" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v Line: 27
 Warning (10236): Verilog HDL Implicit Net warning at key_detect.v(28): created implicit net for "new_s" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/key_detect.v Line: 28
 Info (12127): Elaborating entity "main" for the top level hierarchy
-Warning (10230): Verilog HDL assignment warning at main.v(162): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 162
-Warning (10230): Verilog HDL assignment warning at main.v(163): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 163
-Warning (10230): Verilog HDL assignment warning at main.v(220): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 220
-Warning (10230): Verilog HDL assignment warning at main.v(239): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 239
-Warning (10230): Verilog HDL assignment warning at main.v(240): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 240
-Warning (10230): Verilog HDL assignment warning at main.v(386): truncated value with size 12 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 386
-Warning (10230): Verilog HDL assignment warning at main.v(387): truncated value with size 13 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 387
-Warning (10230): Verilog HDL assignment warning at main.v(402): truncated value with size 32 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 402
-Warning (10230): Verilog HDL assignment warning at main.v(403): truncated value with size 32 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 403
-Warning (10230): Verilog HDL assignment warning at main.v(409): truncated value with size 12 to match size of target (8) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 409
+Warning (10230): Verilog HDL assignment warning at main.v(168): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 168
+Warning (10230): Verilog HDL assignment warning at main.v(169): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 169
+Warning (10230): Verilog HDL assignment warning at main.v(226): truncated value with size 32 to match size of target (26) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 226
+Warning (10036): Verilog HDL or VHDL warning at main.v(246): object "score_hundreds" assigned a value but never read File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 246
+Warning (10230): Verilog HDL assignment warning at main.v(245): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 245
+Warning (10230): Verilog HDL assignment warning at main.v(246): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 246
+Warning (10230): Verilog HDL assignment warning at main.v(247): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 247
+Warning (10230): Verilog HDL assignment warning at main.v(248): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 248
+Warning (10230): Verilog HDL assignment warning at main.v(251): truncated value with size 11 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 251
+Warning (10230): Verilog HDL assignment warning at main.v(252): truncated value with size 11 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+Warning (10230): Verilog HDL assignment warning at main.v(253): truncated value with size 11 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 253
+Warning (10230): Verilog HDL assignment warning at main.v(398): truncated value with size 12 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 398
+Warning (10230): Verilog HDL assignment warning at main.v(399): truncated value with size 13 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 399
+Warning (10230): Verilog HDL assignment warning at main.v(414): truncated value with size 32 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 414
+Warning (10230): Verilog HDL assignment warning at main.v(415): truncated value with size 32 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 415
 Warning (10230): Verilog HDL assignment warning at main.v(421): truncated value with size 12 to match size of target (8) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 421
-Warning (10230): Verilog HDL assignment warning at main.v(435): truncated value with size 36 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 435
-Warning (10230): Verilog HDL assignment warning at main.v(436): truncated value with size 36 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 436
-Info (10264): Verilog HDL Case Statement information at main.v(808): all case item expressions in this case statement are onehot File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 808
-Warning (10230): Verilog HDL assignment warning at main.v(960): truncated value with size 32 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 960
-Info (12128): Elaborating entity "ps2" for hierarchy "ps2:ps2_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 79
+Warning (10230): Verilog HDL assignment warning at main.v(433): truncated value with size 12 to match size of target (8) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 433
+Warning (10230): Verilog HDL assignment warning at main.v(447): truncated value with size 36 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 447
+Warning (10230): Verilog HDL assignment warning at main.v(448): truncated value with size 36 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 448
+Info (10264): Verilog HDL Case Statement information at main.v(824): all case item expressions in this case statement are onehot File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 824
+Warning (10230): Verilog HDL assignment warning at main.v(976): truncated value with size 32 to match size of target (10) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 976
+Info (12128): Elaborating entity "ps2" for hierarchy "ps2:ps2_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 84
 Info (12128): Elaborating entity "hex" for hierarchy "ps2:ps2_inst|hex:hex_inst_1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v Line: 41
 Info (12128): Elaborating entity "deb" for hierarchy "ps2:ps2_inst|deb:deb_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/ps2.v Line: 54
-Info (12128): Elaborating entity "key_detect" for hierarchy "key_detect:keys" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 101
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_adapter:VGA" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 129
+Info (12128): Elaborating entity "key_detect" for hierarchy "key_detect:keys" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 106
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_adapter:VGA" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 134
 Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_adapter:VGA|vga_address_translator:user_input_translator" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v Line: 129
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v Line: 152
 Info (12130): Elaborated megafunction instantiation "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v Line: 152
@@ -1832,22 +2039,22 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/altp
     Info (12023): Found entity 1: altpll_80u File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/altpll_80u.tdf Line: 25
 Info (12128): Elaborating entity "altpll_80u" for hierarchy "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
 Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_adapter:VGA|vga_controller:controller" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/vga_adapter.v Line: 189
-Info (12128): Elaborating entity "jump_calc" for hierarchy "jump_calc:calc" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 285
+Info (12128): Elaborating entity "jump_calc" for hierarchy "jump_calc:calc" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 297
 Warning (12125): Using design file draw_charge_bar.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: draw_charge_bar File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_charge_bar.v Line: 14
-Info (12128): Elaborating entity "draw_charge_bar" for hierarchy "draw_charge_bar:bar_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 350
-Info (12128): Elaborating entity "slant_shift" for hierarchy "slant_shift:p1_slant" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 412
-Warning (10230): Verilog HDL assignment warning at slant_shift.v(20): truncated value with size 32 to match size of target (16) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 20
-Warning (10230): Verilog HDL assignment warning at slant_shift.v(24): truncated value with size 32 to match size of target (16) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 24
-Warning (10240): Verilog HDL Always Construct warning at slant_shift.v(20): inferring latch(es) for variable "k", which holds its previous value in one or more paths through the always construct File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 20
-Warning (10240): Verilog HDL Always Construct warning at slant_shift.v(20): inferring latch(es) for variable "k_h", which holds its previous value in one or more paths through the always construct File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 20
-Info (12128): Elaborating entity "lfsr_fib_16" for hierarchy "lfsr_fib_16:rng" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 457
-Info (12128): Elaborating entity "draw_sprite" for hierarchy "draw_sprite:sprite_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 549
+Info (12128): Elaborating entity "draw_charge_bar" for hierarchy "draw_charge_bar:bar_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 362
+Info (12128): Elaborating entity "slant_shift" for hierarchy "slant_shift:p1_slant" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 424
+Warning (10230): Verilog HDL assignment warning at slant_shift.v(13): truncated value with size 32 to match size of target (16) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 13
+Warning (10230): Verilog HDL assignment warning at slant_shift.v(17): truncated value with size 32 to match size of target (16) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 17
+Warning (10240): Verilog HDL Always Construct warning at slant_shift.v(13): inferring latch(es) for variable "k", which holds its previous value in one or more paths through the always construct File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 13
+Warning (10240): Verilog HDL Always Construct warning at slant_shift.v(13): inferring latch(es) for variable "k_h", which holds its previous value in one or more paths through the always construct File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/slant_shift.v Line: 13
+Info (12128): Elaborating entity "lfsr_fib_16" for hierarchy "lfsr_fib_16:rng" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 469
+Info (12128): Elaborating entity "draw_sprite" for hierarchy "draw_sprite:sprite_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 561
 Warning (10230): Verilog HDL assignment warning at draw_sprite.v(59): truncated value with size 32 to match size of target (8) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v Line: 59
 Warning (10230): Verilog HDL assignment warning at draw_sprite.v(60): truncated value with size 32 to match size of target (8) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_sprite.v Line: 60
-Info (12128): Elaborating entity "draw_platform" for hierarchy "draw_platform:platform_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 566
+Info (12128): Elaborating entity "draw_platform" for hierarchy "draw_platform:platform_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 578
 Warning (10230): Verilog HDL assignment warning at draw_platform.v(34): truncated value with size 32 to match size of target (12) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_platform.v Line: 34
-Info (12128): Elaborating entity "draw_hud" for hierarchy "draw_hud:hud_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 578
+Info (12128): Elaborating entity "draw_hud" for hierarchy "draw_hud:hud_inst" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 590
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(27): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 27
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(28): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 28
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(29): truncated value with size 10 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 29
@@ -1857,11 +2064,18 @@ Warning (10230): Verilog HDL assignment warning at draw_hud.v(32): truncated val
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(34): truncated value with size 7 to match size of target (4) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 34
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(35): truncated value with size 5 to match size of target (3) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 35
 Warning (10230): Verilog HDL assignment warning at draw_hud.v(36): truncated value with size 7 to match size of target (2) File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 36
-Info (12128): Elaborating entity "GameOver" for hierarchy "GameOver:overScreen" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 598
-Info (278001): Inferred 11 megafunctions from design logic
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 240
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 239
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 239
+Info (12128): Elaborating entity "GameOver" for hierarchy "GameOver:overScreen" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 614
+Info (278001): Inferred 18 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod5" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 253
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod4" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 251
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 251
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 248
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 247
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 247
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 245
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 245
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Mod3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 32
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Div2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 30
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Div3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 31
@@ -1870,28 +2084,8 @@ Info (278001): Inferred 11 megafunctions from design logic
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Div1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 28
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Mod0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 28
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "draw_hud:hud_inst|Mod1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 29
-Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 240
-Info (12133): Instantiated megafunction "lpm_divide:Mod1" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 240
-    Info (12134): Parameter "LPM_WIDTHN" = "10"
-    Info (12134): Parameter "LPM_WIDTHD" = "4"
-    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
-    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
-Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_h3m.tdf
-    Info (12023): Found entity 1: lpm_divide_h3m File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_h3m.tdf Line: 24
-Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_klh.tdf
-    Info (12023): Found entity 1: sign_div_unsign_klh File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_klh.tdf Line: 24
-Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_eve.tdf
-    Info (12023): Found entity 1: alt_u_div_eve File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_eve.tdf Line: 22
-Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 239
-Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 239
-    Info (12134): Parameter "LPM_WIDTHN" = "10"
-    Info (12134): Parameter "LPM_WIDTHD" = "4"
-    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
-    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
-Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ebm.tdf
-    Info (12023): Found entity 1: lpm_divide_ebm File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_ebm.tdf Line: 24
-Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Mod3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 32
-Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Mod3" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 32
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod5" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 253
+Info (12133): Instantiated megafunction "lpm_divide:Mod5" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 253
     Info (12134): Parameter "LPM_WIDTHN" = "11"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -1902,8 +2096,22 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_llh File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_llh.tdf Line: 24
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_gve.tdf
     Info (12023): Found entity 1: alt_u_div_gve File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_gve.tdf Line: 22
-Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Div2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 30
-Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Div2" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 30
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+Info (12133): Instantiated megafunction "lpm_divide:Div3" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+    Info (12134): Parameter "LPM_WIDTHN" = "11"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_fbm.tdf
+    Info (12023): Found entity 1: lpm_divide_fbm File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_fbm.tdf Line: 24
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod4" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+Info (12133): Instantiated megafunction "lpm_divide:Mod4" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 252
+    Info (12134): Parameter "LPM_WIDTHN" = "11"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 251
+Info (12133): Instantiated megafunction "lpm_divide:Div2" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 251
     Info (12134): Parameter "LPM_WIDTHN" = "11"
     Info (12134): Parameter "LPM_WIDTHD" = "7"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -1914,22 +2122,28 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_olh File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_olh.tdf Line: 24
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_mve.tdf
     Info (12023): Found entity 1: alt_u_div_mve File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_mve.tdf Line: 22
-Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Div3" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 31
-Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Div3" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 31
-    Info (12134): Parameter "LPM_WIDTHN" = "11"
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 248
+Info (12133): Instantiated megafunction "lpm_divide:Mod2" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 248
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
-Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_fbm.tdf
-    Info (12023): Found entity 1: lpm_divide_fbm File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_fbm.tdf Line: 24
-Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Mod2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 31
-Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Mod2" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 31
-    Info (12134): Parameter "LPM_WIDTHN" = "11"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_h3m.tdf
+    Info (12023): Found entity 1: lpm_divide_h3m File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_h3m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_klh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_klh File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_klh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_eve.tdf
+    Info (12023): Found entity 1: alt_u_div_eve File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_eve.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div1" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 247
+Info (12133): Instantiated megafunction "lpm_divide:Div1" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 247
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
-Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 27
-Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Div0" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ebm.tdf
+    Info (12023): Found entity 1: lpm_divide_ebm File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/lpm_divide_ebm.tdf Line: 24
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 245
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 245
     Info (12134): Parameter "LPM_WIDTHN" = "10"
     Info (12134): Parameter "LPM_WIDTHD" = "7"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -1940,8 +2154,22 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_nlh File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/sign_div_unsign_nlh.tdf Line: 24
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_kve.tdf
     Info (12023): Found entity 1: alt_u_div_kve File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/db/alt_u_div_kve.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Div2" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 30
+Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Div2" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 30
+    Info (12134): Parameter "LPM_WIDTHN" = "11"
+    Info (12134): Parameter "LPM_WIDTHD" = "7"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12130): Elaborated megafunction instantiation "draw_hud:hud_inst|lpm_divide:Div0" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 27
+Info (12133): Instantiated megafunction "draw_hud:hud_inst|lpm_divide:Div0" with the following parameter: File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/draw_hud.v Line: 27
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "7"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
 Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[1]" is stuck at GND File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 23
+    Warning (13410): Pin "LEDR[2]" is stuck at GND File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 23
     Warning (13410): Pin "LEDR[3]" is stuck at GND File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 23
     Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 23
     Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 23
@@ -1977,18 +2205,18 @@ Warning (21074): Design contains 13 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[1]" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 16
     Warning (15610): No output dependent on input pin "KEY[2]" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 16
     Warning (15610): No output dependent on input pin "KEY[3]" File: C:/University/Year 2/ECE241/fake_fpga/ECE241_Project/main.v Line: 16
-Info (21057): Implemented 3645 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 4138 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 17 input pins
     Info (21059): Implemented 81 output pins
-    Info (21061): Implemented 3511 logic cells
+    Info (21061): Implemented 4004 logic cells
     Info (21064): Implemented 27 RAM segments
     Info (21065): Implemented 1 PLLs
     Info (21062): Implemented 8 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 69 warnings
-    Info: Peak virtual memory: 4952 megabytes
-    Info: Processing ended: Tue Dec 01 12:16:38 2026
-    Info: Elapsed time: 00:00:25
-    Info: Total CPU time (on all processors): 00:00:31
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 77 warnings
+    Info: Peak virtual memory: 4959 megabytes
+    Info: Processing ended: Tue Dec 01 22:33:23 2026
+    Info: Elapsed time: 00:00:26
+    Info: Total CPU time (on all processors): 00:00:34
 
 
 +------------------------------------------+
